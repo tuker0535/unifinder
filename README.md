@@ -1,8 +1,32 @@
 # UniFinder
 
-Find a university anywhere in the world: 38,703 universities and campuses in 216 countries, on a map, in lists, and side by side.
+Find a university anywhere in the world: 38,703 universities and campuses in 216 countries, on a map, in lists, and side by side. Not sure where to start? Answer six short questions, or ask Cardi, our assistant.
 
 Live site: https://unifinder-web.pages.dev
+
+## How we use AI
+
+**Cardi** is our assistant, on the [map page](https://unifinder-web.pages.dev/map.html). Ask it in English or Spanish, for example "cheapest universities in Germany for engineering". It runs inside your browser, with no API key and no paid AI service.
+
+1. **It understands the question.** Rules we wrote find the university, city, country, subject and topic. Cardi remembers what you were talking about, so "the first one" works as a follow-up.
+2. **It answers from our own data.** That is the same data as the map, and Cardi says when a number is an estimate.
+3. **It looks things up.** For what our data does not have, like famous alumni, it asks Wikipedia and Wikidata and names the source.
+4. **It works out what you meant, or says it does not know.** When nothing above has an answer, a small machine learning model we trained reads the question. Ask "can i get a job on the side in Ireland" and it suggests "Can I work while I study in Ireland?".
+
+| The model | |
+|---|---|
+| Type | Text classifier (softmax regression) |
+| Reads | Words, word pairs and groups of 3 to 5 letters, hashed into 4,096 features, so it can cope with typos |
+| Decides | One of 22 topics, such as cost, visas, jobs or scholarships, or "other" |
+| Trained on | 344 questions written by hand, each also with typos and with other places, plus 354 questions from our own tests, labelled by the rules |
+| Speaks up | Only when it is at least 85% sure. Otherwise Cardi says it has no answer |
+| Size | About 125 KB, loaded only when it is needed |
+
+We chose this over a wrapper around a big chatbot because a made-up price or deadline can hurt a student.
+
+In the code: the rules are in `source/map/friend/app3.js`, the model in `source/map/friend/client/cardi-model.js` and the look-up in `source/map/friend/client/cardi-wiki.js`.
+
+We also used Claude Code to help write the code, and ElevenLabs to make the music of the promo film.
 
 ## See it on your computer
 

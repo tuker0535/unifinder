@@ -1,0 +1,23 @@
+<style>
+.cs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(40px,7vw,120px);align-items:start}
+.bud{position:sticky;top:100px}.bud label{display:block;margin-top:32px}.bud label>span{display:flex;align-items:baseline;gap:9px;color:var(--ink2)}.bud label b{font-size:32px;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+#bt{margin-top:6px;font-size:17px;color:var(--ink2)}#bt b{color:var(--ink);font-weight:650}.bud .btn{margin-top:20px}
+.ky{display:flex;flex-wrap:wrap;gap:4px 18px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink3)}.ky li{display:flex;align-items:center;gap:8px}.ky i{width:16px;height:8px;border-radius:4px;background:var(--c)}
+#cl a{display:grid;grid-template-columns:164px minmax(0,1fr) 104px;align-items:center;gap:16px;min-height:58px;padding:7px 0;text-decoration:none;font-weight:600;border-bottom:1px solid var(--line);line-height:1.25}#cl small{display:block;margin-top:1px;font-size:14px;font-weight:450;color:var(--ink3)}#cl a>b{text-align:right;font-weight:600}
+.br{display:flex;gap:2px;height:8px;padding:0}.br i{flex:var(--f) 0 0;min-width:3px;background:var(--k)}.br i:first-child{border-radius:4px 0 0 4px}.br i:last-child{border-radius:0 4px 4px 0}.br i:only-child{border-radius:4px}.br i.up,.ky i.up{background:repeating-linear-gradient(115deg,#1F5BFF 0 2px,#E3ECFF 2px 5px)}
+.off a{color:var(--ink3)}.off .br i{background:#D5DCEB}.off .br i.up{background:repeating-linear-gradient(115deg,#B3BDD3 0 2px,#EEF1F8 2px 5px)}.ft2{margin-top:18px}
+@media(hover:hover){#cl a:hover span{color:var(--blue2)}}
+@media(max-width:900px){.cs{grid-template-columns:minmax(0,1fr)}.bud{position:static}.bud label{margin-top:22px}}
+@media(max-width:420px){#cl a{grid-template-columns:128px minmax(0,1fr) 72px;gap:10px}}
+@media(min-width:761px) and (hover:hover){
+.cs{gap:24px 64px}.bud{top:72px}.bud label{margin-top:20px}.bud label b{font-size:24px}
+#bt{margin-top:3px;font-size:14.5px}.bud .btn{margin-top:12px}.ky{gap:2px 14px;padding-bottom:7px;font-size:13.5px}.ky li{gap:6px}#cl a{grid-template-columns:140px minmax(0,1fr) 132px;gap:14px;min-height:40px;padding:4px 0}#cl small{margin-top:0;font-size:13.5px}.ft2{margin-top:12px}
+}
+</style>
+<main><section class="sec cs"><div class="bud"><h1>What a year costs you</h1><p class="lead">Tuition at a public university, plus rent and food. <span id="hl"></span>.</p>
+<label class="rg"><span>I can spend <b class="num" id="bv"></b> a year</span><span id="hs"></span><input type="range" id="b" min="0" step="1"></label><p id="bt" role="status"></p><a class="btn" id="see">See these universities</a></div>
+<div><ul class="ky"><li><i style="--c:#1F5BFF"></i>Tuition</li><li><i style="--c:#9DBBFF"></i>Rent and food</li><li id="upk" hidden><i class="up"></i>More tuition in some degrees</li></ul><ul id="cl"></ul><p class="note ft2">The usual price of a public university and the official living costs of each country. In the United States, the public university in the middle: half cost less, half cost more. Conditions can apply, such as studying full time or in the national language.</p></div></section></main>
+<script defer src="assets/match.js"></script>
+<script defer src="assets/wish.js"></script>
+<script defer src="assets/choose.js"></script>
+<script defer src="assets/costs.js"></script>

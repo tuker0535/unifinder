@@ -1,0 +1,23 @@
+// Magnifying glass wearing a real graduation cap: board, cap part, button, cord and tassel. Round lens, soft corners.
+const f=n=>+n.toFixed(2),k=Math.SQRT1_2;
+const cor=(A,P,B,r)=>{const U=Q=>{const l=Math.hypot(Q[0]-P[0],Q[1]-P[1]);return[(Q[0]-P[0])/l,(Q[1]-P[1])/l]},ua=U(A),ub=U(B),an=Math.acos(ua[0]*ub[0]+ua[1]*ub[1]),d=r/Math.tan(an/2),z=(P[0]-A[0])*(B[1]-P[1])-(P[1]-A[1])*(B[0]-P[0]);const bi=[ua[0]+ub[0],ua[1]+ub[1]],bl=Math.hypot(...bi),e=r/Math.sin(an/2);return{o:[P[0]+bi[0]/bl*e,P[1]+bi[1]/bl*e],p:[P[0]+ua[0]*d,P[1]+ua[1]*d],r,w:z>0?1:0,q:[P[0]+ub[0]*d,P[1]+ub[1]*d]}};
+export function grad(o={}){const c={R:132,ring:38,tilt:-10,hw:52,len:92,fl:12,a:188,b:72,gap:14,slit:11,th:30,bw:110,c1:9,c2:14,rb:9,side:-1,cord:10,ox:42,hang:74,tw:30,tn:17,thh:50,btn:13,glint:0,...o};
+ const{R,ring,hw,len,fl,a,b,gap,slit,th,bw,rb}=c,t=c.tilt*Math.PI/180,rot=P=>[P[0]*Math.cos(t)-P[1]*Math.sin(t),P[0]*Math.sin(t)+P[1]*Math.cos(t)],s=P=>f(P[0])+' '+f(P[1]),q=P=>s(rot(P));
+ const hh=hw/2,h45=P=>s([P[0]*k-P[1]*k,P[0]*k+P[1]*k]),cx=Math.sqrt((R+fl)**2-(hh+fl)**2),cy=hh+fl,tc=R/(R+fl),end=R+len,r=R-ring;
+ let lens=`M${h45([cx*tc,-cy*tc])}A${fl} ${fl} 0 0 0 ${h45([cx,-hh])}L${h45([end,-hh])}A${hh} ${hh} 0 0 1 ${h45([end,hh])}L${h45([cx,hh])}A${fl} ${fl} 0 0 0 ${h45([cx*tc,cy*tc])}A${R} ${R} 0 1 1 ${h45([cx*tc,-cy*tc])}ZM${-r} 0A${r} ${r} 0 1 0 ${r} 0A${r} ${r} 0 1 0 ${-r} 0Z`;
+ const Rc=R+gap,L=Math.hypot(a,b),sv=slit*L/a,yc=-(Rc+th+sv+b);
+ const top=[0,yc-b],ri=[a,yc],bo=[0,yc+b],le=[-a,yc];const C=(x,first)=>(first?'M':'L')+q(x.p)+`A${f(x.r)} ${f(x.r)} 0 0 ${x.w} ${q(x.q)}`;
+ const bx=[cor(le,top,ri,c.c2),cor(top,ri,bo,c.c1),cor(ri,bo,le,c.c2),cor(bo,le,top,c.c1)];const board=bx.map((x,i)=>C(x,!i)).join('')+'Z';
+ const v=x=>yc+b+sv-b*Math.abs(x)/a,bc=[bw-rb,-Math.sqrt((Rc+rb)**2-(bw-rb)**2)],bt=[bc[0]*Rc/(Rc+rb),bc[1]*Rc/(Rc+rb)];
+ const base=C(cor([-bw,0],[-bw,v(bw)],[0,v(0)],7),1)+C(cor([-bw,v(bw)],[0,v(0)],[bw,v(bw)],c.c2+slit))+C(cor([0,v(0)],[bw,v(bw)],[bw,0],7))+`L${q([bw,bc[1]])}A${rb} ${rb} 0 0 1 ${q(bt)}A${Rc} ${Rc} 0 0 0 ${q([-bt[0],bt[1]])}A${rb} ${rb} 0 0 1 ${q([-bw,bc[1]])}Z`;
+ // cord: from the button to the edge of the board, then straight down
+ const C0=rot([0,yc]),ex=a-c.ox,E=rot([c.side*ex,yc+b*(1-ex/a)*.35]),D=[E[0],E[1]+c.hang],w=c.cord/2,rf=15;
+ const x=cor(C0,E,D,rf),u1=[(E[0]-C0[0]),(E[1]-C0[1])],l1=Math.hypot(...u1);u1[0]/=l1;u1[1]/=l1;const n1=[-u1[1],u1[0]],sg=x.w?1:-1; // n1 points to the inner side for sg=1
+ const P=(Q,n,d)=>[Q[0]+n[0]*d,Q[1]+n[1]*d],n2=[-1,0];
+ const cord=`M${s(P(C0,n1,-w))}L${s(P(x.p,n1,-w))}A${f(rf+sg*w)} ${f(rf+sg*w)} 0 0 ${x.w} ${s(P(x.q,n2,-w))}L${s(P([D[0],D[1]+8],n2,-w))}L${s(P([D[0],D[1]+8],n2,w))}L${s(P(x.q,n2,w))}A${f(rf-sg*w)} ${f(rf-sg*w)} 0 0 ${1-x.w} ${s(P(x.p,n1,w))}L${s(P(C0,n1,w))}Z`;
+ const cordTop=`M${s(P(C0,n1,-w))}L${s(P(E,n1,-w))}L${s(P(E,n1,w))}L${s(P(C0,n1,w))}Z`,cordHang=`M${f(E[0]-w)} ${f(E[1])}H${f(E[0]+w)}V${f(D[1]+8)}H${f(E[0]-w)}Z`;
+ const bb=c.btn,bk=bb*.62;const button=`M${s([C0[0]-bb,C0[1]])}A${bb} ${f(bk)} 0 1 1 ${s([C0[0]+bb,C0[1]])}A${bb} ${f(bk)} 0 1 1 ${s([C0[0]-bb,C0[1]])}Z`;
+ const T=[[D[0]-c.tn/2,D[1]],[D[0]+c.tn/2,D[1]],[D[0]+c.tw/2,D[1]+c.thh],[D[0]-c.tw/2,D[1]+c.thh]],Tt=[cor(T[3],T[0],T[1],6),cor(T[0],T[1],T[2],6),cor(T[1],T[2],T[3],6),cor(T[2],T[3],T[0],6)];const tuft=Tt.map((z,i)=>(i?'L':'M')+s(z.p)+`A6 6 0 0 ${z.w} ${s(z.q)}`).join('')+'Z';
+ const g=r-17,glint=c.glint?`M${s([-g*Math.cos(.35),-g*Math.sin(.35)])}A${g} ${g} 0 0 1 ${s([-g*Math.cos(1.15),-g*Math.sin(1.15)])}`:null;
+ const pts=bx.flatMap(z=>{const O=rot(z.o);return[[O[0]-z.r,O[1]-z.r],[O[0]+z.r,O[1]]]}),X=f(end*k+hh);
+ return{lens,board,base,cord,cordTop,cordHang,button,tuft,glint,E,box:[Math.min(-R,D[0]-c.tw/2,...pts.map(z=>z[0]))-1,Math.min(...pts.map(z=>z[1]))-1,Math.max(X,...pts.map(z=>z[0]))+1,X]}}

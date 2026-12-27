@@ -1,0 +1,27 @@
+# made again by the build
+source/dist/
+node_modules/
+
+# private to one computer (sign-ins)
+.wrangler/
+.env
+.env.*
+.dev.vars
+
+# old backups and working notes: git keeps the history now
+night/
+preview-*.png
+
+# recorded film pictures (gigabytes, made again by the film scripts)
+film/out/
+film-world/out/
+film-world/plates/
+
+# videos: GitHub refuses files over 100 MB, only the small promo is kept here
+*.mp4
+!UniFinder promo small 720p.mp4
+
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

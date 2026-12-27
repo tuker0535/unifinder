@@ -1,0 +1,15 @@
+/* the friend's page under UniFinder's header */
+:root{--blue:#1F5BFF;--blue-tx:#1749D9;--blue2:#1749D9;--blue3:#0A1A3F;--ink:#0A1A3F;--ink2:#3C476E;--mute:#535E85;--line:#E1E7F4;--line2:#C9D3EA;--soft:#EEF3FF;--soft2:#DCE7FF;--panel:#F8FAFF;--card2:#EEF3FF}
+.app{grid-template-rows:auto minmax(0,1fr)}
+.ufh{position:relative;z-index:10;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.45}.ufh .ufh-logo{color:var(--ink)}
+@media(max-width:820px){.app{grid-template-rows:auto minmax(0,1fr) calc(var(--tab) + env(safe-area-inset-bottom))}}
+@media(min-width:761px) and (max-width:820px){:root{--tab:0px}.app .mnav{display:none!important}}
+@media(max-width:760px){.ufh{border:0;z-index:11}.app .mnav{padding:0;border:0;visibility:hidden}}
+.maplibregl-map{font-family:inherit}
+.dp .acts{flex-wrap:wrap}.dp .acts .uf-pg{flex:1 0 100%;justify-content:flex-start;gap:7px;height:auto;min-height:32px;padding:4px 0 0;background:none;box-shadow:none;border:0}.dp .acts .uf-pg svg{width:8px;height:13px}.dp .acts .uf-pg:hover{background:none;text-decoration:underline;text-underline-offset:3px}
+@media(pointer:coarse){.dp .acts .uf-pg{min-height:44px}}
+/* the logo's magnifying glass on the map: its ring is the search distance */
+#lens{position:absolute;z-index:2;left:0;top:0;width:0;height:0;pointer-events:none}#lens svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible}#lens .hit{pointer-events:all;fill:transparent;stroke:transparent;stroke-width:60;cursor:grab;touch-action:none;outline:0}#lens .hit:focus-visible{stroke:rgba(157,187,255,.75)}#lens.drag .hit{cursor:grabbing}
+.gd[hidden]{display:none!important}
+/* cards out of sight cost nothing */
+.list>.res{contain-intrinsic-size:auto 96px}.list.cv>.res{content-visibility:auto}

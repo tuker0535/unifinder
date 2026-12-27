@@ -1,0 +1,13 @@
+(function(){'use strict';var HOSTS=/^(dem-hackathon-20-27(-[a-z0-9-]+)?\.vercel\.app|127\.0\.0\.1|localhost)$/i,UP='https://upload.wikimedia.org/wikipedia/commons/',PAGE='https://commons.wikimedia.org/wiki/File:';function on(){var t=null;try{t=new URLSearchParams(location.search).get('tiles')}catch(e){}
+if(t==='off')return false;if(typeof window.UF_HOSTED==='boolean')return window.UF_HOSTED;return HOSTS.test(location.hostname)}
+if(!on()||typeof window.UF_MEDIA_URL==='function')return;var X=null,dead=false,P={},go,ready=new Promise(function(r){go=r}),BASE=new URL('assets/map/',location.href.replace(/[#?].*$/,'')).href;function enc(n){return encodeURIComponent(n).replace(/[!'()*]/g,function(c){return'%'+c.charCodeAt(0).toString(16).toUpperCase()})}
+function url(s,w,T){var h=s.slice(0,2),c=s.charAt(2),n=enc(s.slice(3)),p=h.charAt(0)+'/'+h+'/'+n,t=T[parseInt(c,36)];if(!/^[0-9a-f]{2}$/.test(h))return'';if(c==='-')return UP+p;if(typeof t!=='string')return'';return UP+'thumb/'+p+'/'+t.replace('{w}',String(w)).replace('{n}',function(){return n})}
+function logo(k){var s=X.u[k];return typeof s==='string'?url(s,X.w[0],X.t):''}
+function group(k){var n=k>>10,v=window.UFV&&window.UFV['data/pho/'];if(!P[n])P[n]=fetch(BASE+'data/pho/'+n+'.json'+(v?'?v='+v:'')).then(function(r){if(!r.ok)throw new Error('photos '+r.status);return r.json()})
+.then(function(j){if(!j||j.v!==1||!j.u||!Array.isArray(j.l))throw new Error('photos format');return j}).catch(function(){delete P[n];return null});return P[n]}
+function rec(k){var lg=logo(k);if(!X.c[k])return lg?{logo:lg,photos:[]}:null;return group(k).then(function(j){var ph=[],e=j&&j.u[k]||[];for(var i=0;i<e.length;i++){var p=e[i];if(!Array.isArray(p)||typeof p[0]!=='string')continue;var src=url(p[0],X.w[1],X.t);if(src)ph.push({src:src,t:url(p[0],500,X.t),a:String(p[1]||''),l:String(j.l[p[2]]||''),s:PAGE+enc(p[0].slice(3))})}
+return lg||ph.length||!j?{logo:lg,photos:ph,miss:!j}:null})}
+function off(){if(dead)return;dead=true;X=null;go();try{delete window.UF_MEDIA_URL}catch(e){window.UF_MEDIA_URL=undefined}
+try{window.dispatchEvent(new Event('uf-media-fallback'))}catch(e){}}
+window.UF_MEDIA_URL=function(k,part){k=+k;if(k>=UFB.N0)return UFB.media(k,part);if(part==='know')return X?{logo:!!logo(k),n:Math.min(X.c[k]||0,6)}:null;if(dead)return null;return ready.then(function(){return!X?null:part==='logo'?{logo:logo(k),photos:[]}:rec(k)})};window.UF_MEDIA_URL.index=function(ix){if(!ix||!ix.u||!ix.c||!Array.isArray(ix.t)||!Array.isArray(ix.w))off();else if(!dead){X=ix;go()}
+return Promise.resolve()};})();

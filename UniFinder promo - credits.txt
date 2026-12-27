@@ -1,0 +1,18 @@
+UniFinder promo (62 seconds) - photo and map credits
+Put these lines in the description when you post the video. The CC BY and CC BY-SA photos need their author named.
+
+Photos seen in the video (Wikimedia Commons)
+- The University of Tokyo: Kakidai, CC BY-SA 4.0
+- KAIST: Dr.aleks at en.wikipedia, CC BY-SA 3.0
+- Universiti Malaya: *angys*, CC BY-SA 4.0
+- University of Toronto: KTMAR, CC BY 3.0
+- University of Cape Town: Adrian Frith, CC BY-SA 3.0
+- University of Amsterdam: Fons Heijnsbroek, CC0
+- The small pictures in the phone questions: see https://unifinder-web.pages.dev/sources
+
+Maps
+- © OpenStreetMap contributors, OpenMapTiles, OpenFreeMap
+- Globe outline: Natural Earth (world-atlas)
+
+Music
+- Made for this video with ElevenLabs

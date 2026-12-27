@@ -1,0 +1,677 @@
+{
+ "Austria": {
+  "p": "Each university",
+  "pu": "https://studyinaustria.at/en/plan-your-studies/application-and-admission",
+  "how": "Apply directly to the university; many have an online registration. There is no central portal. Foreign documents must be legalised and may need translation.",
+  "need": "Secondary school-leaving certificate that gives university access at home, plus German proof. Medicine, Psychology, Architecture and others may use an entrance exam or selection.",
+  "note": "Universities may set earlier dates for non-Austrian applicants; entrance-exam programmes, arts and applied-science colleges differ.",
+  "open": null,
+  "eu": "2027-09-05",
+  "non": "2027-09-05",
+  "now": 0,
+  "ds": "https://www.oesterreich.gv.at/en/themen/bildung_und_ausbildung/hochschulen/universitaet/Seite.160102.html",
+  "lang": [
+   "German"
+  ],
+  "en": 1,
+  "ent": "Most degrees are in German, with more and more in English.",
+  "liv": [
+   950,
+   1100
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/austria",
+  "visa": 8671,
+  "work": "Up to 20 hours a week, with a work permit"
+ },
+ "Belgium": {
+  "p": "Each university",
+  "pu": "https://www.studyinbelgium.be/en",
+  "how": "Apply directly to the institution you choose; there is no national portal. Deadlines are set per institution, and non-EU applicants need a visa after admission.",
+  "need": "A secondary school certificate. Some degrees, such as medicine, have an entrance exam.",
+  "note": "Each university sets its own dates.",
+  "open": null,
+  "eu": null,
+  "non": null,
+  "now": 0,
+  "ds": null,
+  "lang": [
+   "Dutch",
+   "French"
+  ],
+  "en": 1,
+  "ent": null,
+  "liv": [
+   650,
+   820
+  ],
+  "livs": "https://uclouvain.be/en/support/budget",
+  "visa": null,
+  "work": "Up to 20 hours a week during the academic year"
+ },
+ "Bulgaria": {
+  "p": "Study in Bulgaria",
+  "pu": "https://www.studyinbulgaria.bg/",
+  "how": "Fill in the online form, choose up to 5 universities, upload scans, pay the fee, then post certified paper copies. Admission is based on documents only.",
+  "need": "Secondary diploma that lets you enter university in your home country, transcript, health certificate and language certificate. Decided on documents; no exam on the page.",
+  "note": "For starting in autumn. Some universities set other dates.",
+  "open": null,
+  "eu": "2027-07-15",
+  "non": "2027-07-15",
+  "now": 0,
+  "ds": "https://www.studyinbulgaria.bg/how-to-apply.html",
+  "lang": [
+   "Bulgarian"
+  ],
+  "en": 1,
+  "ent": "There are whole degrees in English.",
+  "liv": [
+   500,
+   900
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/bulgaria",
+  "visa": null,
+  "work": "Up to 20 hours a week, no work permit"
+ },
+ "Croatia": {
+  "p": "Postani student!",
+  "pu": "https://www.postani-student.hr/Ucilista/Default.aspx",
+  "how": "Register on the central system and rank up to 10 programmes. Each institution sets its own requirements; non-EU conditions may differ.",
+  "need": "School grades and State Matura results for Croatian-taught programmes; some programmes need special tests, skills or a B2 Croatian test.",
+  "note": "Autumn round for remaining places closes 2027-09-15; foreign-school documents due 1 July; some universities set earlier dates.",
+  "open": "2027-02-01",
+  "eu": "2027-07-16",
+  "non": "2027-07-16",
+  "now": 1,
+  "ds": "https://www.studij.hr/calendar",
+  "lang": [
+   "Croatian"
+  ],
+  "en": 1,
+  "ent": "Around 100 of 1,800 programmes are in English.",
+  "liv": [
+   400,
+   800
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/croatia",
+  "visa": null,
+  "work": "Up to 20 hours a week outside study time"
+ },
+ "Cyprus": {
+  "p": "Each university",
+  "pu": "https://highereducation.ac.cy/index.php/en/spoudes-cyprus/aitiseis-ektos-ee",
+  "how": "Apply directly to each university. Non-EU students get an entry permit or visa before travel and a residence permit within 10 days of arrival.",
+  "need": "High school diploma or equivalent. If you go to school in Cyprus you take the Pancyprian Examinations.",
+  "note": "Each university sets its own dates.",
+  "open": null,
+  "eu": null,
+  "non": null,
+  "now": 0,
+  "ds": "https://www.ouc.ac.cy/index.php/en/news-events/news/4992-appl-new-3",
+  "lang": [
+   "Greek"
+  ],
+  "en": 0,
+  "ent": "Almost all first degrees at public universities are in Greek.",
+  "liv": [
+   800,
+   1000
+  ],
+  "livs": "https://cut.ac.cy/students/practical-information/cost_of_living/",
+  "visa": null,
+  "work": "Up to 20 hours a week, certain sectors only"
+ },
+ "Czechia": {
+  "p": "Each university",
+  "pu": "https://studyin.gov.cz/plan-your-studies/how-to-apply/",
+  "how": "Apply separately to each university through its own online system; fees are up to about 1,000 CZK each. Foreign school diplomas usually need recognition.",
+  "need": "Recognised secondary education; some programmes use an entrance exam, interview or portfolio, others decide on documents only.",
+  "note": "Most September-start deadlines fall between February and April; results often by end of June. Check each university.",
+  "open": null,
+  "eu": null,
+  "non": null,
+  "now": 0,
+  "ds": "https://studyin.gov.cz/plan-your-studies/how-to-apply/",
+  "lang": [
+   "Czech"
+  ],
+  "en": 1,
+  "ent": "More than 1,000 programmes are in English. They usually have a fee.",
+  "liv": [
+   500,
+   750
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/czechia",
+  "visa": null,
+  "work": "No permit needed; no weekly cap for full-time students"
+ },
+ "Denmark": {
+  "p": "Optagelse.dk",
+  "pu": "https://www.optagelse.dk",
+  "how": "Apply online on Optagelse.dk and rank up to eight programmes in order of preference. Some programmes also need admission tests.",
+  "need": "Your grade average, or the university’s own tests and interviews.",
+  "note": "15 March, 12:00 Danish time, for foreign school qualifications and admission-test programmes; 5 July only for Danish grade-only quota 1.",
+  "open": null,
+  "eu": "2027-03-15",
+  "non": "2027-03-15",
+  "now": 0,
+  "ds": "https://studyindenmark.dk/study-options/how-to-apply",
+  "lang": [
+   "Danish"
+  ],
+  "en": 1,
+  "ent": "Over 500 programmes are in English.",
+  "liv": [
+   1000,
+   1700
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/denmark",
+  "visa": null,
+  "work": null
+ },
+ "Estonia": {
+  "p": "DreamApply",
+  "pu": "https://estonia.dreamapply.com/",
+  "how": "Apply on DreamApply to several universities and programmes with one account, pay a fee of 0-120 euros per university, and post certified copies to your first choice.",
+  "need": "Completed secondary education that gives university access at home, plus an English test (usually IELTS 6 or TOEFL 72); some programmes add interview, essay or portfolio.",
+  "note": "Each university sets its own dates. Tallinn University closes on 1 March 2027.",
+  "open": null,
+  "eu": null,
+  "non": null,
+  "now": 0,
+  "ds": "https://www.tlu.ee/en/application-deadlines",
+  "lang": [
+   "Estonian"
+  ],
+  "en": 1,
+  "ent": "Many programmes are fully in English.",
+  "liv": [
+   300,
+   500
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/estonia",
+  "visa": null,
+  "work": "No set hour limit if it does not interfere with studies"
+ },
+ "Finland": {
+  "p": "Studyinfo.fi",
+  "pu": "https://studyinfo.fi",
+  "how": "Use the national joint application on Studyinfo.fi, with up to six degree programmes. Non-EU applicants pay a 100 euro fee.",
+  "need": "Each programme sets its own requirements and selection; check the admission requirements on Studyinfo.",
+  "note": "Dates are for English-taught programmes. Finnish-language programmes and some programmes use separate periods; check each programme.",
+  "open": "2027-01-07",
+  "eu": "2027-01-21",
+  "non": "2027-01-21",
+  "now": 1,
+  "ds": "https://www.studyinfinland.fi/news-events/joint-application-autumn-2026",
+  "lang": [
+   "Finnish"
+  ],
+  "en": 1,
+  "ent": "Almost 600 programmes are in English.",
+  "liv": [
+   900,
+   1200
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/finland",
+  "visa": 9600,
+  "work": "On average 30 hours a week in any field"
+ },
+ "France": {
+  "p": "Parcoursup",
+  "pu": "https://www.parcoursup.gouv.fr/",
+  "how": "EU students and students with a French school diploma use Parcoursup (up to 10 wishes); other non-EU students abroad use Campus France's Études en France.",
+  "need": "Parcoursup: school grades and application file; selective courses rank applicants. Non-EU abroad: DAP file, interview at Campus France, then universities answer by 30 April.",
+  "note": "Your list by 11 March, the rest of the file by 1 April 2027. If you live outside the EU you use Campus France, and some countries have other dates.",
+  "open": "2027-01-18",
+  "eu": "2027-03-11",
+  "non": "2026-12-15",
+  "now": 1,
+  "ds": "https://www.parcoursup.gouv.fr/",
+  "lang": [
+   "French"
+  ],
+  "en": 1,
+  "ent": "Many universities offer programmes in English.",
+  "liv": [
+   800,
+   1200
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/france",
+  "visa": 10530,
+  "work": "Up to 964 hours a year (about 20 a week)",
+  "press": 1
+ },
+ "Germany": {
+  "p": "Each university, or uni-assist",
+  "pu": "https://www.uni-assist.de/en/",
+  "how": "Apply to each university directly or via uni-assist (international applicants, fee per application); limited-place courses use Hochschulstart, up to 12 choices.",
+  "need": "A school-leaving certificate recognised for German universities; limited-place courses select by grades, others admit everyone who qualifies. Language proof required.",
+  "note": "15 July is the common winter-semester date; many universities set earlier dates for international applicants.",
+  "open": null,
+  "eu": "2027-07-15",
+  "non": "2027-07-15",
+  "now": 0,
+  "ds": "https://www.hochschulstart.de/faq",
+  "lang": [
+   "German"
+  ],
+  "en": 1,
+  "ent": "Many programmes are fully in English.",
+  "liv": [
+   1150,
+   1150
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/germany",
+  "visa": null,
+  "work": "140 full days or 280 half days a year"
+ },
+ "Greece": {
+  "p": "Ministry of Education",
+  "pu": "https://exams-foreigner.it.minedu.gov.gr",
+  "how": "Applicants with a foreign school diploma fill an online form in one week in July, then post signed documents by courier to the Ministry.",
+  "need": "A recognised foreign secondary diploma, with an equivalence certificate and your grade on the Greek 0 to 20 scale.",
+  "note": "In 2026 it was open from 2 to 9 July. If you go to a Greek school you take the Panhellenic exams instead.",
+  "open": null,
+  "eu": "2027-07-09",
+  "non": "2027-07-09",
+  "now": 0,
+  "ds": "https://www.minedu.gov.gr/publications/docs2026/Press_announcement_for_foreign_candidates_2026.docx",
+  "lang": [
+   "Greek"
+  ],
+  "en": 0,
+  "ent": "First degrees at public universities are in Greek.",
+  "liv": [
+   700,
+   1200
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/greece",
+  "visa": null,
+  "work": null
+ },
+ "Hungary": {
+  "p": "Felvi",
+  "pu": "https://www.felvi.hu/",
+  "how": "Applicants in the Hungarian system apply on E-felvételi (six choices, three free); international applicants usually apply directly to each university.",
+  "need": "Previous diplomas, language proof, sometimes an entrance exam or interview; requirements and deadlines set by institution and programme.",
+  "note": "15 February is the Felvi deadline; international applicants follow each university's own, varying date.",
+  "open": "2026-12-18",
+  "eu": "2027-02-15",
+  "non": null,
+  "now": 1,
+  "ds": "https://www.felvi.hu/",
+  "lang": [
+   "Hungarian"
+  ],
+  "en": 1,
+  "ent": "Over 700 programmes are in foreign languages, English among them.",
+  "liv": [
+   500,
+   600
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/hungary",
+  "visa": null,
+  "work": "30 hours a week in term; full-time up to 90 days outside",
+  "press": 1
+ },
+ "Ireland": {
+  "p": "CAO",
+  "pu": "https://www.cao.ie/",
+  "how": "Apply online to the CAO and list up to 10 courses at Level 8 and 10 at Level 7/6; some non-EU applicants apply direct.",
+  "need": "Leaving Certificate points or equivalent qualifications, plus English proof; some courses add tests, interviews or portfolios.",
+  "note": "Closes 17:00. Reduced fee until 20 January; late applications until 1 May 2027. Some institutions take non-EU applications directly.",
+  "open": "2026-11-05",
+  "eu": "2027-02-01",
+  "non": "2027-02-01",
+  "now": 1,
+  "ds": "https://www.cao.ie/",
+  "lang": [
+   "English"
+  ],
+  "en": 2,
+  "ent": "Most degrees are taught in English.",
+  "liv": [
+   950,
+   1500
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/ireland",
+  "visa": null,
+  "work": "20 hours a week in term, 40 in holidays"
+ },
+ "Italy": {
+  "p": "Universitaly",
+  "pu": "https://www.universitaly.it/",
+  "how": "Non-EU applicants abroad pre-enrol on Universitaly, then apply for a visa; EU applicants apply directly to the university.",
+  "need": "Recognised secondary diploma; open-access courses have no entrance test, restricted courses (such as medicine) use national tests. B2 language level for the visa.",
+  "note": "Each university sets its own dates, mostly between July and September.",
+  "open": null,
+  "eu": null,
+  "non": null,
+  "now": 0,
+  "ds": "https://www.newsistruzione.it/2026/07/20/universita-2026-2027-visto-studenti-30-novembre/amp",
+  "lang": [
+   "Italian"
+  ],
+  "en": 1,
+  "ent": "Many programmes are fully in English.",
+  "liv": [
+   700,
+   1100
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/italy",
+  "visa": 10180,
+  "work": "Up to 20 hours a week"
+ },
+ "Latvia": {
+  "p": "Each university",
+  "pu": "https://www.lu.lv/en/admissions/degree-studies/",
+  "how": "Apply to each university's own online system with scanned documents and pay a fee; non-EU applicants also need an invitation number and a visa.",
+  "need": "Recognised secondary school diploma and grades; some programmes add exams or interviews.",
+  "note": "University of Latvia dates; other universities differ. Visa-free non-EU 31 July, extra-check countries 30 April.",
+  "open": null,
+  "eu": "2027-07-31",
+  "non": "2027-06-20",
+  "now": 1,
+  "ds": "https://www.lu.lv/en/admissions/degree-studies/",
+  "lang": [
+   "Latvian"
+  ],
+  "en": 1,
+  "ent": "Over 200 programmes are in English.",
+  "liv": [
+   450,
+   700
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/latvia",
+  "visa": null,
+  "work": "Up to 20 hours a week as a bachelor's student"
+ },
+ "Lithuania": {
+  "p": "LAMA BPO",
+  "pu": "https://lamabpo.lt/en/bachelors-studies/",
+  "how": "EU/EFTA applicants apply online in LAMA BPO and choose programmes; other non-EU applicants contact universities directly and pay tuition.",
+  "need": "School-leaving grades converted to the Lithuanian system; some programmes need entrance exams, and a Lithuanian test for Lithuanian-language courses.",
+  "note": "Main round closes 23 July 14:00; extra rounds 3-6 and 13-16 August. Non-EU deadlines set by each university.",
+  "open": "2027-06-01",
+  "eu": "2027-07-23",
+  "non": null,
+  "now": 1,
+  "ds": "https://lamabpo.lt/en/bachelors-studies/key-dates-and-deadlines",
+  "lang": [
+   "Lithuanian"
+  ],
+  "en": 1,
+  "ent": "More than 500 programmes are in English.",
+  "liv": [
+   500,
+   800
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/lithuania",
+  "visa": null,
+  "work": "Up to 40 hours a week after getting the residence permit"
+ },
+ "Luxembourg": {
+  "p": "University of Luxembourg",
+  "pu": "https://www.uni.lu/en/admissions/bachelor-master/",
+  "how": "Apply online to the University of Luxembourg for each programme (100 euro fee); non-EU students then apply for a visa D.",
+  "need": "Secondary school diploma or previous degree plus language proficiency for the programme's language; criteria vary by programme.",
+  "note": "Deadlines are set per programme page and differ for EU and non-EU applicants; 2026 non-EU dates were in March.",
+  "open": null,
+  "eu": null,
+  "non": null,
+  "now": 0,
+  "ds": "https://mengstudien.public.lu/en/actualites/2026/fevrier/uni-lu-registrations.html",
+  "lang": [
+   "French",
+   "German",
+   "English"
+  ],
+  "en": 1,
+  "ent": "Degrees often mix French, German and English.",
+  "liv": [
+   1500,
+   1500
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/luxembourg",
+  "visa": null,
+  "work": "Up to 15 hours a week on average"
+ },
+ "Malta": {
+  "p": "Each university",
+  "pu": "https://www.um.edu.mt/study/datesdeadlines",
+  "how": "Apply online to the University of Malta (or MCAST) for the October intake; pay the fee, then wait for an acceptance letter.",
+  "need": "Secondary-school qualifications such as the MATSEC Matriculation Certificate or an overseas equivalent; some courses have extra entry requirements.",
+  "note": "Medicine overseas qualifications 2027-01-15; Medicine local qualifications and dental courses 2027-03-15. Other courses may differ.",
+  "open": null,
+  "eu": "2027-07-21",
+  "non": "2027-07-01",
+  "now": 1,
+  "ds": "https://www.um.edu.mt/study/datesdeadlines",
+  "lang": [
+   "English"
+  ],
+  "en": 2,
+  "ent": "Most degrees are taught in English.",
+  "liv": [
+   900,
+   1400
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/malta",
+  "visa": null,
+  "work": "Up to 20 hours a week after the first 90 days; employment licence needed"
+ },
+ "Netherlands": {
+  "p": "Studielink",
+  "pu": "https://www.studielink.nl",
+  "how": "Apply for every bachelor through Studielink, then follow the university's own steps; at most two limited-place (numerus fixus) programmes per year.",
+  "need": "A school-leaving diploma that gives access; limited-place programmes select or rank applicants when there are more applicants than places.",
+  "note": "Limited-place (numerus fixus) programmes 2027-01-15. Some universities set 1 April for applicants who need a visa.",
+  "open": null,
+  "eu": "2027-05-01",
+  "non": "2027-05-01",
+  "now": 1,
+  "ds": "https://info.studielink.nl/en/how-to-use-studielink/make-sure-you-are-on-time",
+  "lang": [
+   "Dutch"
+  ],
+  "en": 1,
+  "ent": null,
+  "liv": [
+   1000,
+   1500
+  ],
+  "livs": "https://www.studyinnl.org/finances/daily-expenses-and-cost-of-living",
+  "visa": 14160,
+  "work": null
+ },
+ "Poland": {
+  "p": "Each university",
+  "pu": "https://study.gov.pl/how-to-apply",
+  "how": "Apply directly to each university through its online system; documents and entrance tests depend on the programme.",
+  "need": "A secondary certificate that gives access to higher education; some programmes add an entrance exam, portfolio or language proof (B2 for some).",
+  "note": "Each university sets its own dates.",
+  "open": null,
+  "eu": null,
+  "non": null,
+  "now": 0,
+  "ds": "https://study.gov.pl/how-to-apply",
+  "lang": [
+   "Polish"
+  ],
+  "en": 1,
+  "ent": "More than 400 programmes are in English.",
+  "liv": [
+   330,
+   430
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/poland",
+  "visa": null,
+  "work": "No work permit needed"
+ },
+ "Portugal": {
+  "p": "DGES",
+  "pu": "https://www.dges.gov.pt/pt/pagina/informacao-geral-publico",
+  "how": "Portuguese and equivalent applicants apply online to DGES in up to three phases; international-student-statute applicants apply to each institution.",
+  "need": "Secondary school completed, the national exams required for the course, and meeting the course's minimum grades; places are ranked by grade.",
+  "note": "First phase date. Second and third phases follow; international students use each institution's own special call.",
+  "open": null,
+  "eu": "2027-08-06",
+  "non": null,
+  "now": 0,
+  "ds": "https://www.dges.gov.pt/",
+  "lang": [
+   "Portuguese"
+  ],
+  "en": 1,
+  "ent": null,
+  "liv": [
+   480,
+   1010
+  ],
+  "livs": "https://study-research.pt/living-in-portugal/",
+  "visa": null,
+  "work": null,
+  "press": 1
+ },
+ "Romania": {
+  "p": "Each university",
+  "pu": "https://education.ec.europa.eu/study-in-europe/country-profiles/romania",
+  "how": "Apply directly to the university or faculty, usually online, with diplomas, transcripts, language proof and an ID or passport.",
+  "need": "Set by each faculty: baccalaureate grade and/or an entrance exam; state-funded and fee-paying places.",
+  "note": "Each faculty sets its own calendar. Large universities have a round in July and one in September.",
+  "open": null,
+  "eu": null,
+  "non": null,
+  "now": 0,
+  "ds": "https://education.ec.europa.eu/study-in-europe/country-profiles/romania",
+  "lang": [
+   "Romanian"
+  ],
+  "en": 1,
+  "ent": "Many universities teach whole degrees in English, French or German.",
+  "liv": [
+   600,
+   900
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/romania",
+  "visa": null,
+  "work": null
+ },
+ "Slovakia": {
+  "p": "Each university",
+  "pu": "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want",
+  "how": "Apply to each faculty, online or on paper (for example via Prihlaska.sk), then take its entrance exam if one is required.",
+  "need": "Complete secondary education plus the faculty's own entrance exam or criteria; places are limited.",
+  "note": "Each faculty sets its own date, mostly February-May; Comenius Faculty of Maths and Physics: 2027-03-31.",
+  "open": null,
+  "eu": null,
+  "non": null,
+  "now": 0,
+  "ds": "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want",
+  "lang": [
+   "Slovak"
+  ],
+  "en": 1,
+  "ent": "Many universities offer programmes in English, usually with a fee.",
+  "liv": [
+   350,
+   700
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/slovakia",
+  "visa": null,
+  "work": null
+ },
+ "Slovenia": {
+  "p": "eVŠ",
+  "pu": "https://portal.evs.gov.si",
+  "how": "Submit one online application on the eVŠ portal listing up to three programmes in order of priority.",
+  "need": "Secondary school leaving exam (matura) or equivalent; limited-place programmes rank applicants, some add an aptitude test.",
+  "note": "Degrees with an aptitude test close in March. There is a second round at the end of August.",
+  "open": null,
+  "eu": "2027-03-18",
+  "non": "2027-03-18",
+  "now": 0,
+  "ds": "https://feri.um.si/en/news/call-for-enrolment-in-undergraduate-and-integrated-masters-study-programmes-2026-2027/",
+  "lang": [
+   "Slovene"
+  ],
+  "en": 1,
+  "ent": "Some programmes are in English.",
+  "liv": [
+   400,
+   800
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/slovenia",
+  "visa": null,
+  "work": "Through student work agencies"
+ },
+ "Spain": {
+  "p": "Each region, or UNEDasiss",
+  "pu": "https://unedasiss.uned.es",
+  "how": "Spanish-system students apply through their region's university pre-registration; foreign-system students get UNEDasiss accreditation first, then apply to public universities.",
+  "need": "Bachillerato or equivalent plus the university entrance exam (PAU/PCE); admission by grade, popular degrees have cut-off marks.",
+  "note": "Date is for international students at public universities; regional dates and private universities differ. Apply for accreditation 6 weeks earlier.",
+  "open": null,
+  "eu": "2027-07-07",
+  "non": "2027-07-07",
+  "now": 0,
+  "ds": "https://unedasiss.uned.es/fechas_clave",
+  "lang": [
+   "Spanish"
+  ],
+  "en": 1,
+  "ent": "English is more common in master’s degrees.",
+  "liv": [
+   700,
+   1200
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/spain",
+  "visa": null,
+  "work": "Up to 30 hours a week alongside studies"
+ },
+ "Sweden": {
+  "p": "University Admissions",
+  "pu": "https://www.universityadmissions.se/en/",
+  "how": "Apply once online and rank your programmes; you can be admitted to one bachelor's programme; send documents by 1 February.",
+  "need": "Upper secondary grades plus English and subject requirements; some programmes add tests; places are ranked.",
+  "note": "Documents due 2027-02-01. Second round 15 Mar-15 Apr 2027 is only recommended for EU/EEA applicants.",
+  "open": "2026-10-16",
+  "eu": "2027-01-15",
+  "non": "2027-01-15",
+  "now": 1,
+  "ds": "https://www.universityadmissions.se/en/key-dates-and-deadlines/autumn-semester-dates/",
+  "lang": [
+   "Swedish"
+  ],
+  "en": 1,
+  "ent": "Many degrees are taught entirely in English.",
+  "liv": [
+   970,
+   970
+  ],
+  "livs": "https://education.ec.europa.eu/study-in-europe/country-profiles/sweden",
+  "visa": null,
+  "work": "Up to 15 hours a week in term from June 2026; none June-August"
+ },
+ "United States": {
+  "p": "Common App, or each college",
+  "pu": "https://www.commonapp.org",
+  "how": "Apply to each college, many through the Common App (up to 20 colleges); add essays, transcript and test scores if required.",
+  "need": "High school grades, essays, recommendations and often test scores; selective colleges weigh the whole application.",
+  "note": "Set by each college: early rounds in November-December, regular decision from January 1 to March.",
+  "open": null,
+  "eu": "2027-01-01",
+  "non": "2027-01-01",
+  "now": 1,
+  "ds": "https://content.commonapp.org/Files/ReqGrid.pdf",
+  "lang": [
+   "English"
+  ],
+  "en": 2,
+  "ent": "Degrees are taught in English.",
+  "liv": null,
+  "livs": null,
+  "visa": null,
+  "work": "On campus only, up to 20 hours a week in term"
+ }
+}

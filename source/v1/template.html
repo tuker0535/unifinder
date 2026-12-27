@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UniFinder homepage</title>
+<meta name="claude:search" content="Homepage design for UniFinder, a site for finding universities. Drag a magnifying glass over a map of the United States and the European Union to see the universities under it, search by city or name, filter by subject and tuition, save some and compare them. Blue, navy and white.">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="data:image/svg+xml,%ICON%">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap">
+<style>
+:root{color-scheme:light;--blue:#1F5BFF;--blue2:#1749D9;--navy:#0A1A3F;--sky:#9DBBFF;--ink:#0A1A3F;--ink2:#46527A;--ink3:#616C90;--line:#DCE4F7;--tint:#EEF3FF;--g:max(20px,calc((100vw - 1320px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+::selection{background:var(--blue);color:#fff}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(40px,5.2vw,68px);line-height:1;letter-spacing:-.035em;font-weight:700}
+h2{font-size:clamp(28px,3.1vw,42px);line-height:1.08;letter-spacing:-.028em;font-weight:700;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}input{-webkit-user-select:text;user-select:text}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+body>header{position:sticky;top:0;z-index:20;background:#fff;display:flex;align-items:center;gap:8px;height:72px;padding:0 var(--g)}
+body>header>a{display:flex;align-items:center;height:48px;margin-right:auto;flex:none}body>header svg{display:block;height:46px;width:auto}
+nav{display:flex;gap:4px;flex:none}nav a{display:flex;align-items:center;height:44px;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:550;color:var(--ink2)}
+nav b{margin-left:7px;min-width:22px;padding:0 6px;border-radius:11px;background:var(--blue);color:#fff;font-size:13px;line-height:22px;text-align:center;font-weight:650}
+
+.hero{position:relative;background:var(--blue);color:#fff;overflow:clip;padding:0 var(--g);display:grid;grid-template-columns:47fr 53fr;grid-template-rows:auto 1fr;column-gap:32px;height:clamp(720px,calc(100svh - 172px),900px);user-select:none;-webkit-user-select:none}
+#base{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.say{position:relative;z-index:3;padding-top:clamp(32px,5vh,60px);pointer-events:none}.say>*{pointer-events:auto}
+.say p{margin:14px 0 24px;font-size:18px;line-height:1.45;max-width:30em;color:#E6EDFF}
+#us{margin:48px 0 26px}#eu{grid-column:2;grid-row:1/3;margin:26px 0}
+form{position:relative;box-shadow:0 12px 30px rgba(6,21,70,.3);background:#fff;color:var(--ink);border-radius:20px;padding:8px;max-width:600px}
+.q{display:flex;gap:8px}.q input{flex:1;height:52px;border:0;background:none;padding:0 14px;font-size:17px;border-radius:12px}.q input::placeholder{color:var(--ink3)}
+.q input:focus{outline:0}form:focus-within{box-shadow:0 0 0 3px var(--sky),0 12px 30px rgba(6,21,70,.3)}
+.go{height:52px;padding:0 26px;border:0;border-radius:13px;background:var(--navy);color:#fff;font-weight:650}
+.fl{display:flex;gap:10px;margin:24px 0 26px}.fl select{flex:0 1 210px}#so{margin-left:auto}
+select{appearance:none;-webkit-appearance:none;flex:1;height:44px;border:0;border-radius:12px;padding:0 32px 0 14px;font-weight:550;font-size:16px;text-overflow:ellipsis;background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230A1A3F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 13px center}
+#sug{position:absolute;z-index:9;left:0;right:0;top:72px;background:#fff;border-radius:16px;padding:6px;box-shadow:0 18px 50px rgba(6,18,60,.34)}
+#sug li{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;min-height:44px;border-radius:10px;cursor:pointer}#sug li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}#sug li span+span{flex:none;color:var(--ink3);font-size:15px}#sug [aria-selected=true]{background:var(--tint)}
+#err{margin:12px 2px 0;font-size:16px}#err:empty{display:none}
+.say .try{margin:10px 0 0;font-size:16px}.try button{border:0;background:none;color:#fff;font-weight:600;height:44px;padding:0 2px;margin:0 0 0 10px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5)}
+.reg{display:none}
+#lens{position:absolute;z-index:2;left:0;top:0;width:0;height:0;touch-action:none;cursor:grab;outline:0}#lens.drag{cursor:grabbing}
+#lens svg{position:absolute;overflow:visible;pointer-events:none}#lens canvas{position:absolute;border-radius:50%}
+#grip{position:absolute;border-radius:50%}#lens:focus-visible #grip{box-shadow:0 0 0 4px var(--sky)}
+
+.sec{padding:clamp(30px,4vw,52px) var(--g) clamp(48px,6vw,88px)}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{font-size:14px;font-weight:550;color:var(--ink3);padding:0 16px 10px 0;border-bottom:1px solid var(--line)}
+td{padding:13px 16px 13px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.r{text-align:right;font-variant-numeric:tabular-nums}
+td button.nm{display:block;border:0;background:none;padding:0;text-align:left;font-size:18px;line-height:1.3;font-weight:650;letter-spacing:-.01em}
+td small{display:block;font-size:15px;color:var(--ink3)}td.l{color:var(--ink2)}td.t{font-weight:650;white-space:nowrap}
+.sv{display:inline-flex;align-items:center;justify-content:center;height:44px;min-width:92px;padding:0 16px;border-radius:12px;border:0;background:var(--tint);color:var(--blue2);font-weight:650}.sv[aria-pressed=true]{background:var(--blue);color:#fff}
+td:last-child,th:last-child{padding-right:0;text-align:right}
+tr.hit td{background:var(--tint)}tr.hit td:first-child{box-shadow:-14px 0 0 var(--tint)}tr.hit td:last-child{box-shadow:14px 0 0 var(--tint)}tr.hit .sv:not([aria-pressed=true]){background:#fff}
+#more{margin-top:22px;height:48px;padding:0 22px;border:0;border-radius:13px;background:var(--navy);color:#fff;font-weight:650}
+.note{margin-top:18px;font-size:14px;color:var(--ink3);max-width:78ch}
+.empty{padding:30px 0;font-size:18px;color:var(--ink2)}
+
+.cmp{background:var(--navy);color:#fff;padding-top:clamp(48px,6vw,88px)}
+.cmp .lead{color:#B9C8F0;margin-top:12px;max-width:56ch}
+#who{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 34px}#who li{display:flex;align-items:center;gap:4px;background:#1A2C5C;border-radius:13px;padding-left:16px;font-weight:600}#who button{flex:none;width:44px;height:44px;border:0;background:none;color:#B9C8F0;font-size:22px;line-height:1}
+#bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 56px}
+#bars h3{font-size:18px;font-weight:650;margin-bottom:12px}#bars li{margin-bottom:13px}#bars .k{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:#C9D5F5}#bars .k span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bars .k b{color:#fff;font-weight:650;flex:none}
+.bar{display:block;height:8px;border-radius:4px;background:#1A2C5C;margin-top:6px}.bar i{display:block;height:100%;border-radius:4px;background:#4C82FF;min-width:8px}
+
+.cost{padding-top:clamp(48px,6vw,88px)}.cost .lead{margin:12px 0 30px;color:var(--ink2);max-width:60ch}
+.two{display:grid;grid-template-columns:5fr 7fr;gap:72px}.two h3{font-size:18px;font-weight:650;padding-bottom:12px;border-bottom:1px solid var(--line)}#fr li{border-bottom:1px solid var(--line)}#fr button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:none;padding:0;height:59px;font-size:clamp(22px,2.1vw,28px);font-weight:650;letter-spacing:-.022em;color:var(--blue);text-align:left}#fr small{font-size:15px;font-weight:450;letter-spacing:0;color:var(--ink3)}#cl li{border-bottom:1px solid var(--line)}
+#cl button{display:grid;grid-template-columns:128px minmax(0,1fr) 84px;align-items:center;gap:14px;width:100%;min-height:44px;border:0;background:none;padding:0;text-align:left;font-weight:600}#cl i{display:block;height:8px;border-radius:4px;background:var(--blue);min-width:8px}#cl .x{font-weight:450;color:var(--ink3)}
+
+footer{position:relative;background:var(--blue);color:#fff;overflow:clip;padding:clamp(48px,6vw,84px) var(--g) 40px}
+footer>svg{position:absolute;right:var(--g);top:50%;transform:translateY(-50%);width:min(34vw,400px);height:auto}
+footer div{position:relative;max-width:560px}footer p{margin:14px 0 22px;color:#E6EDFF}footer li{display:flex;flex-wrap:wrap;column-gap:10px;padding:10px 0}footer li a{font-weight:650;text-underline-offset:4px}footer small{display:block;margin-top:44px;font-size:14px;color:#E0E9FF}
+
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(480px,100vw);height:100dvh;max-height:none;max-width:none;color:var(--ink);background:#fff;overscroll-behavior:contain}dialog::backdrop{background:rgba(10,26,63,.55)}
+#dd{padding:20px 32px 40px}.x2{display:block;width:44px;height:44px;margin:0 -12px 6px auto;border:0;background:none;font-size:28px;line-height:1;color:var(--ink2)}
+#dd h2{font-size:32px}#dd .w{color:var(--ink2);margin:10px 0 22px}#dd dl{margin:26px 0;border-top:1px solid var(--line)}#dd dl div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line)}#dd dt{color:var(--ink2)}#dd dd{margin:0;font-weight:650;text-align:right}
+.act{display:flex;gap:10px}.act>*{flex:1;display:flex;align-items:center;justify-content:center;height:52px;border-radius:13px;font-weight:650;text-decoration:none}.act a{background:var(--navy);color:#fff}
+
+@media(hover:hover){nav a:hover{background:var(--tint)}td button.nm:hover,#cl button:hover span:first-child{color:var(--blue)}#fr button:hover{color:var(--navy)}.go:hover,#more:hover,.act a:hover{background:#16295C}.sv:hover{background:#DCE7FF}.sv[aria-pressed=true]:hover{background:var(--blue2)}#sug li:hover{background:var(--tint)}.try button:hover{text-decoration-color:#fff}#who button:hover{color:#fff}}
+button:active{transform:scale(.98)}#cl button:active,td button.nm:active{transform:none}
+@media(max-width:1000px){#bars{grid-template-columns:repeat(2,minmax(0,1fr))}.c-int{display:none}}
+@media(max-width:940px){
+.hero{display:block;height:auto;padding-bottom:30px}.say{padding-top:34px}form{max-width:none}
+.reg{display:flex;position:relative;z-index:3;gap:4px;margin-top:14px;background:var(--blue2);border-radius:14px;padding:4px}.reg button{flex:1;height:44px;border:0;border-radius:11px;background:none;color:#fff;font-weight:600}.reg [aria-pressed=true]{background:#fff;color:var(--navy)}
+#us,#eu{display:none;margin:44px 0 0}.on-us #us{display:block;aspect-ratio:1000/640;margin-top:112px}.on-eu #eu{display:block;aspect-ratio:1/1;max-height:640px;width:100%}
+}
+@media(max-width:640px){body>header{height:64px}body>header svg{height:38px}nav a{padding:0 9px}nav .opt{display:none}
+.say p{font-size:17px}.go{padding:0 18px}.fl{flex-wrap:wrap;gap:8px;margin:18px 0 20px}.fl select{flex:1 1 calc(50% - 4px);margin:0!important}
+.c-sub,.c-st{display:none}td button.nm{font-size:17px}td,th{padding-right:10px}.sv{min-width:0;padding:0 13px}
+#bars{grid-template-columns:minmax(0,1fr);gap:30px}.two{grid-template-columns:minmax(0,1fr);gap:36px}#fr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#fr small{display:none}#fr button{height:52px}#cl button{grid-template-columns:112px minmax(0,1fr) 78px}
+footer>svg{position:static;transform:none;display:block;width:190px;margin-bottom:26px}
+dialog{margin:auto 0 0;width:100vw;height:auto;max-height:88dvh;border-radius:22px 22px 0 0}#dd{padding:10px 20px 28px}#dd h2{font-size:27px}}
+@media(max-width:359px){body>header svg{height:32px}nav a[href="#costs"]{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><a href="#map" aria-label="UniFinder, home">%LOGO%</a><nav aria-label="Main"><a class="opt" href="#list">Universities</a><a href="#costs">Costs</a><a href="#compare">Compare<b id="n">0</b></a></nav></header>
+<main>
+<section class="hero on-eu" id="map"><canvas id="base" aria-hidden="true"></canvas>
+<div class="say"><h1>Find your university</h1><p>All 6,772 universities and colleges in the United States and the European Union. Drag the glass, or search.</p>
+<form id="f" autocomplete="off"><div class="q"><input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="sug" aria-label="City, country or university" placeholder="City, country or university" enterkeyhint="search"><button class="go">Find</button></div><ul id="sug" role="listbox" aria-label="Suggestions" hidden></ul>
+</form>
+<p id="err" role="status"></p><p class="try">Try<button>Barcelona</button><button>Boston</button><button>Kraków</button></p></div>
+<div class="reg" role="group" aria-label="Map"><button data-r="eu" aria-pressed="true">European Union</button><button data-r="us" aria-pressed="false">United States</button></div>
+<div id="us"></div><div id="eu"></div>
+<div id="lens" tabindex="0" role="application" aria-label="Magnifying glass over the map. Move it with the arrow keys."><svg id="sh" aria-hidden="true"></svg><canvas id="glass"></canvas><div id="grip"></div><svg id="rim" aria-hidden="true"></svg></div>
+</section>
+<section class="sec" id="list"><h2 id="lh"></h2><div class="fl"><select id="fs" aria-label="Subject"></select><select id="fc" aria-label="Yearly tuition"><option value="">Any tuition<option value="0">No tuition fee<option value="1000">Up to €1,000<option value="5000">Up to €5,000<option value="15000">Up to €15,000<option value="30000">Up to €30,000</select><select id="fp" aria-label="Public or private"><option value="">Public or private<option value="1">Public<option value="0">Private</select><select id="so" aria-label="Sort"><option value="st">Largest first<option value="mt">Lowest tuition first<option value="ci">Most cited first<option value="fo">Oldest first</select></div>
+<table><thead><tr><th scope="col">University</th><th scope="col" class="c-sub">Most graduates in</th><th scope="col" class="r c-st">Students</th><th scope="col" class="r c-int">From abroad</th><th scope="col" class="r">Tuition a year</th><th scope="col" aria-label="Save"></th></tr></thead><tbody id="tb"></tbody></table><p class="empty" id="em" hidden>Nothing under the glass matches. Move it, or loosen the filters.</p><button id="more" hidden></button>
+<p class="note">Tuition is for a first degree. In the EU it is the usual fee at public universities in that country for EU students. In the United States it is each university's own price for students from the same state, changed to euros.</p></section>
+<section class="sec cmp" id="compare"><h2>Compare the ones you saved</h2><p class="lead" id="cm"></p><ul id="who"></ul><div id="bars"></div></section>
+<section class="sec cost" id="costs"><h2>In 12 EU countries, a public degree usually has no tuition fee</h2><p class="lead">One year of a bachelor's at a public university, for students from the EU or, in the United States, from the same state. Conditions can apply, such as studying full time or in the national language. Pick a country to see it on the map.</p><div class="two"><div><h3>No tuition fee</h3><ul id="fr"></ul></div><div><h3>The other 16, per year</h3><ul id="cl"></ul></div></div></section>
+</main>
+<footer>%MARK%<div><h2>Where the numbers come from</h2><p>Official statistics and open research data, collected in December 2026.</p><ul><li><a href="https://eter-project.com/">ETER</a> students and staff in Europe</li><li><a href="https://nces.ed.gov/ipeds/">IPEDS</a> students, staff and tuition in the United States</li><li><a href="https://eurydice.eacea.ec.europa.eu/">Eurydice</a> tuition by country in the EU</li><li><a href="https://openalex.org/">OpenAlex</a> research citations</li></ul><small>Design mock-up with real data. Alaska, Hawaii and the outer islands are in the search but not on the map.</small></div></footer>
+<dialog id="d" aria-labelledby="dn"><div id="dd"></div></dialog>
+<script>
+{
+const D=%DATA%,RIM=%RIM%;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=new Intl.NumberFormat('en-US'),eur=v=>v==null?'Not listed':v===0?'No fee':'€'+nf.format(v),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const US=D.K.indexOf('United States'),key='uf-saved';
+const U=D.u.map((a,i)=>({i,n:a[0],o:a[1],c:a[2],s:a[3],k:a[4],x:a[5],y:a[6],st:a[7],mt:a[8],m3:a[9],m4:a[10],su:a[11],ab:a[12],ra:a[13],fo:a[14],pu:a[15],mx:a[16],ci:a[17],w:a[18],wo:a[19],ab2:a[20],r:a[4]==US?'us':'eu',ok:true}));
+const place=u=>esc([u.c,u.s||D.K[u.k]].filter(Boolean).join(', ')),norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[łŁ]/g,'l').replace(/[øØ]/g,'o').toLowerCase();
+const P={us:new Path2D(D.land.us),eu:new Path2D(D.land.eu),nb:new Path2D(D.land.nb)};
+const hero=$('map'),base=$('base'),glass=$('glass'),lens=$('lens'),bx=base.getContext('2d'),gx=glass.getContext('2d'),fs=$('fs'),fc=$('fc'),fp=$('fp');
+let box={},R=0,Z=5,dpr=1,W=0,H=0,cx=0,cy=0,px=0,sc=1,lbl='',hit=null,hov=null,found=[],lim=8,saved=null,at={r:'eu',x:0,y:0};
+const ok=u=>(fs.value===''||u.su==fs.value)&&(fc.value===''||u.mt!=null&&u.mt<=+fc.value)&&(fp.value===''||u.pu==fp.value);
+fs.innerHTML='<option value="">Any subject'+D.S.map((s,i)=>`<option value="${i}">${s}`).join('');
+const find=n=>U.find(u=>u.n==n);
+try{saved=JSON.parse(localStorage.getItem(key)||'null')?.map(find).filter(Boolean)}catch{}
+if(!saved)saved=['University of Amsterdam','Technical University of Munich','University of Michigan-Ann Arbor'].map(find).filter(Boolean);
+
+// stage: each region is fitted into its own place holder
+function size(){const h=hero.getBoundingClientRect();W=h.width;H=h.height;dpr=Math.min(2,devicePixelRatio||1);box={};
+ for(const r of['us','eu']){const b=$(r).getBoundingClientRect();if(!b.width)continue;const hh=r=='us'?D.hu:D.he,k=Math.min(b.width/1000,b.height/hh);box[r]={k,x:b.left-h.left+(r=='eu'?(b.width-1000*k)*.6:0),y:b.top-h.top+(r=='us'?b.height-hh*k:(b.height-hh*k)/2),h:hh}}
+ for(const u of U){const b=u.x!=null&&box[u.r];u.X=b?b.x+u.x*b.k:null;u.Y=b?b.y+u.y*b.k:null}
+ const wide=W>940;R=wide?Math.min(128,W*.094):Math.min(92,W*.2);Z=wide?5:6;base.width=W*dpr;base.height=H*dpr;glass.width=glass.height=Math.round(R*2*dpr);glass.style.cssText=`width:${2*R}px;height:${2*R}px;left:${-R}px;top:${-R}px`;
+ const s=R/RIM.r,g=RIM.R*s;$('grip').style.cssText=`width:${2*g}px;height:${2*g}px;left:${-g}px;top:${-g}px`;
+ for(const e of[$('rim'),$('sh')]){e.setAttribute('viewBox','-300 -300 600 600');e.style.cssText=`width:${600*s}px;height:${600*s}px;left:${-300*s}px;top:${-300*s}px`}
+ drawBase();put()}
+function land(c,col){for(const r in box){const b=box[r];c.save();c.translate(b.x,b.y);c.scale(b.k,b.k);if(r=='eu'){c.fillStyle=col[1];c.fill(P.nb)}c.fillStyle=col[0];c.fill(P[r]);c.strokeStyle=col[2];c.lineWidth=col[3]/b.k;c.lineJoin='round';c.stroke(P[r]);c.restore()}}
+function drawBase(){bx.setTransform(dpr,0,0,dpr,0,0);bx.clearRect(0,0,W,H);land(bx,['#4276FF','#2E67FF','#1F5BFF',.9]);const m=W>940?1:.85;for(const pass of[0,1]){bx.fillStyle=pass?'rgba(255,255,255,.78)':'rgba(255,255,255,.13)';bx.beginPath();for(const u of U){if(u.X==null||u.ok!=!!pass)continue;const r=m*(.75+Math.sqrt(u.st||0)/125);bx.moveTo(u.X+r,u.Y);bx.arc(u.X,u.Y,r,0,7)}bx.fill()}}
+const dot=u=>3+Math.sqrt(u.st||0)/42,gp=u=>[(u.X-cx)*Z,(u.Y-cy)*Z];
+function drawGlass(){const c=gx;c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#0A1A3F';c.fillRect(0,0,2*R,2*R);c.save();c.translate(R,R);c.save();c.scale(Z,Z);c.translate(-cx,-cy);land(c,['#1D3169','#13244F','#0A1A3F',.28]);c.restore();
+ const L=[];for(const u of U){if(u.X==null)continue;const[x,y]=gp(u);if(x*x+y*y<(R+14)**2)L.push([u,x,y])}L.sort((a,b)=>(b[0].st||0)-(a[0].st||0));
+ for(const[u,x,y]of L){c.beginPath();c.arc(x,y,dot(u),0,7);c.fillStyle=u.ok?'rgba(110,155,255,.62)':'rgba(110,155,255,.12)';c.fill()}
+ const star=hov||(hit&&hit.X!=null?hit:null);const fz=13/sc;c.font=`600 ${fz}px Figtree,"Segoe UI",sans-serif`;c.textBaseline='middle';const used=[];
+ const lab=(u,x,y,nm=u.n)=>{const w=c.measureText(nm).width,r=dot(u)+5;for(const[a,b]of[[x+r,y],[x-r-w,y],[x-w/2,y-r-fz/2],[x-w/2,y+r+fz/2]]){const t=[a,b-fz*.7,a+w,b+fz*.7];if([[0,1],[0,3],[2,1],[2,3]].some(([p,q])=>t[p]**2+t[q]**2>(R-7)**2)||used.some(o=>t[0]<o[2]+6&&t[2]>o[0]-6&&t[1]<o[3]+2&&t[3]>o[1]-2))continue;used.push(t);c.lineWidth=4;c.lineJoin='round';c.strokeStyle='rgba(10,26,63,.85)';c.strokeText(nm,a,b);c.fillStyle='#fff';c.fillText(nm,a,b);return 1}return 0};
+ if(star){const[x,y]=gp(star);if(x*x+y*y<(R+14)**2){c.beginPath();c.arc(x,y,dot(star)+1,0,7);c.fillStyle='#fff';c.fill();lab(star,x,y)||lab(star,x,y,star.ab2||(star.n.match(/\p{Lu}/gu)||[]).join(''))}}
+ L.sort((a,b)=>(b[0].ci||0)-(a[0].ci||0));let n=0;for(const[u,x,y]of L){if(n>=(W>940?4:3))break;if(u!==star&&u.ok&&lab(u,x,y))n++}c.restore()}
+const side=x=>{if(!(box.us&&box.eu))return Object.keys(box)[0];const d=r=>Math.abs(x-box[r].x-500*box[r].k)/box[r].k;return d('us')<d('eu')?'us':'eu'};
+const toAt=()=>{const r=side(cx),b=box[r];at={r,x:(cx-b.x)/b.k,y:(cy-b.y)/b.k}};
+const place2=()=>{sc=1;if(box.us&&box.eu){const a=box.us.x+1000*box.us.k,b=box.eu.x+60*box.eu.k;sc=.76+.24*Math.max(0,Math.min(1,(cx-a)/(b-a)))}const m=R*1.22+8;px=W>940?cx:Math.max(m,Math.min(W-m,cx));lens.style.transform=`translate(${px}px,${cy}px) scale(${sc})`;drawGlass()};
+function put(){const b=box[at.r];if(!b)return;cx=b.x+at.x*b.k;cy=b.y+at.y*b.k;place2()}
+function moveTo(x,y){const bs=Object.values(box),x0=Math.min(...bs.map(b=>b.x)),x1=Math.max(...bs.map(b=>b.x+1000*b.k)),y0=Math.min(...bs.map(b=>b.y)),y1=Math.max(...bs.map(b=>b.y+b.h*b.k));cx=Math.max(x0,Math.min(x1,x));cy=Math.max(y0,Math.min(y1,y));lbl='';toAt();place2();later()}
+let tm=0,fr=0;const later=()=>{if(!tm)tm=setTimeout(()=>{tm=0;list()},90)};
+function fly(u){if(!box[u.r]){const h=hit,l=lbl;region(u.r);hit=h;lbl=l}const b=box[u.r],tx=b.x+u.x*b.k,ty=b.y+u.y*b.k,sx=cx,sy=cy,t0=performance.now(),T=still?1:420;cancelAnimationFrame(fr);
+ const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/T)),e=1-(1-p)**3;cx=sx+(tx-sx)*e;cy=sy+(ty-sy)*e;place2();if(p<1)fr=requestAnimationFrame(step);else{at={r:u.r,x:u.x,y:u.y};list()}};at={r:u.r,x:u.x,y:u.y};fr=requestAnimationFrame(step)}
+function region(r){cancelAnimationFrame(fr);hero.classList.toggle('on-eu',r=='eu');hero.classList.toggle('on-us',r=='us');document.querySelectorAll('.reg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==r));if(at.r!=r){const s=find(r=='us'?'University of Chicago':'Utrecht University');at={r,x:s.x,y:s.y};hit=null;lbl=''}size();list()}
+
+// what is under the glass
+const order={st:(a,b)=>(b.st||0)-(a.st||0),mt:(a,b)=>(a.mt??1e9)-(b.mt??1e9)||(b.st||0)-(a.st||0),ci:(a,b)=>(b.ci||0)-(a.ci||0),fo:(a,b)=>(a.fo||9999)-(b.fo||9999)};
+function list(){const r=R/Z;found=U.filter(u=>u.ok&&u.X!=null&&(u.X-cx)**2+(u.Y-cy)**2<=r*r);let near=null,m=1e9;for(const u of found){const q=Math.hypot(u.X-cx,u.Y-cy)-Math.sqrt(u.st||0)/28;if(q<m){m=q;near=u}}found.sort(order[$('so').value]);const h=hit&&found.includes(hit);if(h){found.splice(found.indexOf(hit),1);found.unshift(hit)}
+ $('lh').textContent=found.length?`${nf.format(found.length)} ${found.length==1?'university':'universities'} under the glass, around ${h?hit.c:lbl||near.c}`:'No universities under the glass';rows()}
+const sv=u=>{const on=saved.includes(u);return`<button class="sv" data-s="${u.i}" aria-pressed="${on}" aria-label="${on?'Remove':'Save'} ${esc(u.n)}">${on?'Saved':'Save'}</button>`};
+function rows(){$('tb').innerHTML=found.slice(0,lim).map(u=>`<tr class="${u===hit?'hit':''}"><td><button class="nm" data-u="${u.i}">${esc(u.n)}</button><small>${place(u)}</small></td><td class="l c-sub">${D.S[u.su]||'—'}</td><td class="r c-st">${u.st==null?'—':nf.format(u.st)}</td><td class="r c-int">${u.ab==null?'—':u.ab+'%'}</td><td class="r t">${eur(u.mt)}</td><td>${sv(u)}</td></tr>`).join('');document.querySelector('table').hidden=!found.length;$('em').hidden=!!found.length;const m=$('more');m.hidden=found.length<=8;m.textContent=lim<found.length?`Show all ${nf.format(found.length)}`:'Show fewer'}
+function filter(){for(const u of U)u.ok=ok(u);drawBase();drawGlass();list()}
+
+// compare
+const MT=[['Tuition a year',u=>u.mt,eur],['Students',u=>u.st,v=>nf.format(v)],['Students per teacher',u=>u.ra,v=>v.toFixed(1)],['Students from abroad',u=>u.ab,v=>v+'%'],['Women among students',u=>u.wo,v=>v+'%'],['Research citations',u=>u.ci,v=>v>=1e6?(v/1e6).toFixed(1)+' million':nf.format(v)]];
+function compare(){$('n').textContent=saved.length;$('cm').textContent=saved.length?'Press Save on any university to add it here, up to four.':'Nothing saved yet. Press Save on a university in the list above and it shows up here.';$('who').innerHTML=saved.map(u=>`<li>${esc(u.n)}<button data-s="${u.i}" aria-label="Remove ${esc(u.n)}">×</button></li>`).join('');
+ $('bars').innerHTML=saved.length?MT.map(([h,g,f])=>{const m=Math.max(...saved.map(u=>g(u)||0),1);return`<div><h3>${h}</h3><ul>${saved.map(u=>`<li><span class="k num"><span>${esc(u.n)}</span><b>${g(u)==null?'Not listed':f(g(u))}</b></span><span class="bar">${g(u)==null?'':`<i style="width:${g(u)/m*100}%"></i>`}</span></li>`).join('')}</ul></div>`}).join(''):''}
+const svd=u=>sv(u).replace('<button','<button id="ds"');
+function save(i){const u=U[i],k=saved.indexOf(u);if(k>=0)saved.splice(k,1);else{if(saved.length>3)saved.shift();saved.push(u)}try{localStorage.setItem(key,JSON.stringify(saved.map(u=>u.n)))}catch{}compare();rows();if($('d').open)$('ds').outerHTML=svd(u)}
+
+// one university
+function open(u){const row=(a,b)=>b==null||b===''?'':`<div><dt>${a}</dt><dd class="num">${b}</dd></div>`,out=u.m3==null?null:u.m4!=null&&u.m4!=u.m3?`${eur(u.m3)} to ${eur(u.m4)}`:eur(u.m3),us=u.r=='us';
+ $('dd').innerHTML=`<button class="x2" data-x aria-label="Close">×</button><h2 id="dn">${esc(u.n)}</h2><p class="w">${u.o?esc(u.o)+'<br>':''}${place(u)}</p><div class="act">${u.w?`<a href="${esc(u.w)}" target="_blank" rel="noopener">Visit website</a>`:''}${svd(u)}</div><dl>${row(us?'Tuition, same state':'Tuition, EU students',eur(u.mt))}${row(us?'Tuition, everyone else':'Tuition, non-EU students',out)}${row('Students',u.st==null?null:nf.format(u.st))}${row('From abroad',u.ab==null?null:u.ab+'%')}${row('Students per teacher',u.ra)}${row('Most graduates in',D.S[u.su])}${row('Highest degree',D.M[u.mx])}${row('Type',u.pu==1?'Public':u.pu==0?'Private':null)}${row('Founded',u.fo)}</dl><p class="note">${us?'Tuition is the university’s own price, changed to euros.':`Tuition is the usual range in ${D.K[u.k]}, not this university’s own price.`}</p>`;$('d').showModal();$('d').scrollTop=0}
+
+// search
+const cities=new Map();for(const u of U){if(!u.c)continue;const k=u.c+'|'+(u.s||u.k),o=cities.get(k);if(!o)cities.set(k,{t:'c',l:u.c,m:u.s||D.K[u.k],n:1,u});else{o.n++;if(u.x!=null&&(o.u.x==null||(u.st||0)>(o.u.st||0)))o.u=u}}
+const IX=[...D.K.map((k,i)=>({t:'k',l:k,n:D.cost[i][1],u:[...cities.values()].filter(c=>c.u.k==i&&c.u.x!=null).sort((a,b)=>b.n-a.n)[0].u})),...cities.values(),...U.map(u=>({t:'u',l:u.n,m:u.s||D.K[u.k],u,n:(u.st||0)/4e3}))].map(o=>({...o,q:norm(o.l),q2:o.t=='u'&&o.u.o?norm(o.u.o):'',q3:o.t=='u'?[norm((o.l.match(/\p{Lu}/gu)||[]).join('')),norm(o.u.ab2||'')]:[]}));
+const q=$('q'),sug=$('sug');let opts=[],sel=-1;
+function look(s){s=norm(s).trim();if(!s)return[];const o=[];for(const e of IX){if(s.length>1&&e.q3.includes(s)){o.push([300+Math.min(60,(e.u.ci||0)/2e5),e]);continue}const i=e.q.indexOf(s),j=i<0&&e.q2?e.q2.indexOf(s):-1;if(i<0&&j<0)continue;const t=i<0?e.q2:e.q,p=i<0?j:i;o.push([(t==s?400:p==0?200:/\W/.test(t[p-1])?110:0)+(e.t=='k'?120:e.t=='c'?60:0)+Math.min(40,e.n*2),e])}return o.sort((a,b)=>b[0]-a[0]).slice(0,7).map(a=>a[1])}
+function show(){opts=look(q.value);sel=-1;sug.hidden=!opts.length;q.setAttribute('aria-expanded',!!opts.length);sug.innerHTML=opts.map((e,i)=>`<li role="option" id="o${i}" data-o="${i}" aria-selected="false"><span>${esc(e.l)}</span><span>${e.t=='u'?esc(e.m):(e.t=='c'?esc(e.m)+', ':'')+nf.format(e.n)+(e.n==1?' university':' universities')}</span></li>`).join('')}
+const hide=()=>{sug.hidden=true;q.setAttribute('aria-expanded',false);q.removeAttribute('aria-activedescendant')};
+function pick(e){q.value=e.l;hide();$('err').textContent='';lim=8;hit=e.t=='u'?e.u:null;lbl=e.t=='c'?e.l:'';if(hit&&!hit.ok){fs.value=fc.value=fp.value='';filter()}if(e.u.x==null)open(e.u);else fly(e.u)}
+q.oninput=show;q.onfocus=()=>{if(q.value)show()};q.onblur=()=>setTimeout(hide,120);
+q.onkeydown=e=>{if(e.key=='Escape')hide();if((e.key=='ArrowDown'||e.key=='ArrowUp')&&opts.length){e.preventDefault();sel=(sel+(e.key=='ArrowDown'?1:sel<0?0:-1)+opts.length)%opts.length;[...sug.children].forEach((l,i)=>l.setAttribute('aria-selected',i==sel));q.setAttribute('aria-activedescendant','o'+sel)}};
+sug.onmousedown=e=>e.preventDefault();sug.onclick=e=>{const l=e.target.closest('li');if(l){pick(opts[l.dataset.o]);q.blur()}};
+$('f').onsubmit=e=>{e.preventDefault();const s=q.value.trim();if(!s){q.focus();return}const r=sel>=0?opts[sel]:look(s)[0];if(r){pick(r);q.blur()}else $('err').textContent=`No place or university called “${s}”. Check the spelling, or try the city.`};
+document.querySelector('.try').onclick=e=>{const b=e.target.closest('button');if(b)pick(look(b.textContent)[0])};
+
+// glass: drag it, press anywhere on the map, or use the arrow keys
+const loc=e=>{const h=hero.getBoundingClientRect();return[e.clientX-h.left,e.clientY-h.top]},nearest=e=>{const[x,y]=loc(e);let b=null,m=15;for(const u of U){if(u.X==null||!u.ok)continue;const[a,c]=gp(u);if(Math.hypot(a,c)>R)continue;const d=Math.hypot(a*sc+px-x,c*sc+cy-y)-dot(u)*.5;if(d<m){m=d;b=u}}return b};
+let dr=null;lens.onpointerdown=e=>{cancelAnimationFrame(fr);const[x,y]=loc(e);dr={dx:cx-x,dy:cy-y,x,y,mv:0};lens.setPointerCapture(e.pointerId);e.preventDefault();q.blur()};
+lens.onpointermove=e=>{if(dr){const[x,y]=loc(e);if(!dr.mv&&Math.hypot(x-dr.x,y-dr.y)<4)return;if(!dr.mv){dr.mv=1;hov=null;hit=null;lens.classList.add('drag')}moveTo(x+dr.dx,y+dr.dy)}else if(e.pointerType=='mouse'){const h=nearest(e);if(h!==hov){hov=h;lens.style.cursor=h?'pointer':'';drawGlass()}}};
+lens.onpointerup=lens.onpointercancel=e=>{const d=dr;dr=null;lens.classList.remove('drag');if(d&&!d.mv&&e.type=='pointerup'){const u=nearest(e);if(u)open(u)}};lens.onpointerleave=()=>{if(hov&&!dr){hov=null;drawGlass()}};
+base.onclick=e=>{const[x,y]=loc(e),r=side(x),b=box[r];hit=null;lbl='';fly({r,x:Math.max(0,Math.min(1000,(x-b.x)/b.k)),y:Math.max(0,Math.min(b.h,(y-b.y)/b.k))})};
+lens.onkeydown=e=>{const s=e.shiftKey?30:8,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(m){e.preventDefault();hit=null;moveTo(cx+m[0],cy+m[1])}};
+document.querySelector('.reg').onclick=e=>{const b=e.target.closest('button');if(b)region(b.dataset.r)};
+fs.onchange=fc.onchange=fp.onchange=filter;$('so').onchange=()=>list();$('more').onclick=()=>{lim=lim<found.length?1e9:8;rows()};
+document.addEventListener('click',e=>{const s=e.target.closest('[data-s]'),u=e.target.closest('[data-u]');if(s)save(+s.dataset.s);else if(u)open(U[u.dataset.u]);else if(e.target.closest('[data-x]')||e.target===$('d'))$('d').close()});
+
+// costs
+const cs=D.cost.slice().sort((a,b)=>(a[2]??1e9)-(b[2]??1e9)||D.K[a[0]].localeCompare(D.K[b[0]])),mx=Math.max(...cs.map(c=>c[2]||0));
+$('fr').innerHTML=cs.filter(c=>c[2]===0).map(c=>`<li><button data-k="${c[0]}">${D.K[c[0]]}<small class="num">${nf.format(c[1])} universities</small></button></li>`).join('');$('cl').innerHTML=cs.filter(c=>c[2]!==0).map(c=>`<li><button data-k="${c[0]}"><span>${D.K[c[0]]}</span><span>${c[2]==null?'':`<i style="width:${c[2]/mx*100}%"></i>`}</span><span class="r ${c[2]==null?'x':''}">${eur(c[2])}</span></button></li>`).join('');
+$('cl').onclick=$('fr').onclick=e=>{const b=e.target.closest('[data-k]');if(b){hero.scrollIntoView();pick(IX[+b.dataset.k])}};
+
+$('rim').innerHTML=RIM.svg;$('sh').innerHTML=RIM.sh;
+const s0=find('Utrecht University');at={r:'eu',x:s0.x-3,y:s0.y+3};
+size();list();compare();
+const ro=new ResizeObserver(()=>{if(Math.abs(hero.clientWidth-W)>1||Math.abs(hero.clientHeight-H)>1){size();list()}});ro.observe(hero);
+document.fonts?.ready.then(()=>{size();list()});
+}
+</script></body></html>

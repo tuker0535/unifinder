@@ -1,0 +1,23 @@
+<style>
+.so{max-width:1000px}.so h2{margin-top:48px}.so h2+p{margin-top:10px}.so p{max-width:68ch;font-size:17px;color:var(--ink2)}.so p+p{margin-top:12px}
+.cov{margin-top:20px;border-top:1px solid var(--line)}.cov li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 150px;align-items:center;gap:6px 20px;padding:12px 0;border-bottom:1px solid var(--line)}.cov span:first-child{font-weight:600}.cov i{display:block;height:8px;border-radius:4px;background:var(--blue);width:var(--w)}.cov span:last-child{text-align:right;color:var(--ink2)}.cov b{color:var(--ink);font-weight:650}
+.src{margin-top:20px;border-top:1px solid var(--line)}.src li{padding:15px 0;border-bottom:1px solid var(--line)}.src a{font-weight:600;text-underline-offset:4px;color:var(--blue2)}.src p{margin-top:3px;font-size:16px}
+@media(max-width:640px){.cov li{grid-template-columns:minmax(0,1fr) auto}.cov i{grid-column:1/3;grid-row:2}}
+@media(min-width:761px) and (hover:hover){
+.so{max-width:900px}.so h2{margin-top:30px}.so h2+p{margin-top:5px}.so p{font-size:15px}.so p+p{margin-top:8px}.cov,.src{margin-top:12px}.cov li{grid-template-columns:minmax(0,240px) minmax(0,1fr) 130px;padding:7px 0}.cov i{height:6px}.src li{padding:9px 0}.src p{margin-top:1px;font-size:14px}
+}
+</style>
+<main><section class="sec so"><h1>Where the numbers come from</h1><p class="lead">Official statistics and open data, put together in December 2026. When a university does not publish something, we say so and leave it empty.</p>
+<h2>How much we know</h2><p>Out of the {{all}} universities, colleges and campuses, in {{ctr}} countries. In some of them very little is published.</p><ul class="cov">{{cov}}</ul>
+<h2>How the results are worked out</h2>
+<p><b>Your words.</b> What you type is read inside your own browser, by a list of words in English and Spanish. It is not sent anywhere.</p>
+<p><b>Everything you asked for.</b> Each thing you ask for is checked one by one against the facts, and the reason is written next to it. A question mark means the university does not publish it, and it does not count as a yes.</p>
+<p><b>Strongest first.</b> Two things are added up: how good it is at research, from how often all its work is cited, and how much of your subject it has, from its students, graduates or degrees in it. For most subjects research is a little over half. For art, music and film it is a quarter, because research says little about them. Two-year colleges go after the others. It is our own order, not an official ranking.</p>
+<p id="chances"><b>Your chances.</b> We start from the share of applicants each college takes (under 25%: Hard to get in, under 60%: Possible, more: Likely). A score 40 or more above its average SAT moves it one step up, 80 or more below one step down. Colleges that take fewer than 15% never go above Possible, and a GPA under 3.0 never moves it up.</p>
+<p><b>What you can study.</b> In the United States, Spain, France, Italy, the Netherlands and Poland the subjects come from the official register of each country. In the rest of the European Union only graduates by wide field are published. In the rest of the world the subjects come from lists of degrees, from research and from Wikipedia. When we are not sure, you see an exclamation mark and “Check it has” next to the subject.</p>
+<p><b>The price.</b> In the United States, tuition, rent and food are the university’s own figures. In Europe, tuition is the usual price in that country for a first degree, and living costs are the official guide for ten months. In the rest of the world it is the university’s own price when we found it. When we did not, it is an estimate from what universities like it ask for in the same country, and its page says so. Two prices, such as “€2,000 to €12,000”, mean that it depends on the degree. The one you pay can be different.</p>
+<p><b>The dates.</b> They are national dates. When the one for 2027 is not out yet, you see the one of 2026 and we say so.</p>
+<h2>What we do not know</h2>
+<p>What graduates earn, how many finish and how many get in is published in few countries, above all in the United States. For the others we leave it empty. We do not know which degrees are taught online, how many rooms a university has or who gets a scholarship. Always check the degree on the university’s website before you decide.</p>
+<h2>Sources</h2><ul class="src">{{src}}</ul>
+<h2>Photos</h2><p>From Wikimedia Commons. Every university page names the person who took its photo. The ones in the questions:</p><ul class="src">{{cards}}</ul></section></main>

@@ -1,0 +1,3 @@
+import fs from 'fs';const EU='AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' ');
+const all=[];await Promise.all(EU.map(async c=>{let off=0,n=1e9,k=0;while(off<n){const r=await fetch(`https://backend.deqar.eu/connectapi/v1/institutions/?limit=100&offset=${off}&country=${c}`);if(!r.ok){console.log(c,r.status);if(++k>4)break;await new Promise(x=>setTimeout(x,2000));continue}const j=await r.json();n=j.count;all.push(...j.results.map(x=>({cc:c,...x})));off+=100}}));
+const by=new Map();for(const x of all)if(!by.has(x.id))by.set(x.id,x);fs.writeFileSync('../raw/deqar.json',JSON.stringify([...by.values()]));console.log('deqar',all.length,by.size);

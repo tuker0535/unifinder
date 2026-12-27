@@ -1,0 +1,87 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+<style>
+body{--peek:150px;--w:clamp(390px,37vw,520px)}
+.mp{flex:none;position:relative;display:grid;grid-template-columns:var(--w) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100dvh - var(--top));min-height:480px;border-top:1px solid var(--line)}
+.ask{z-index:12;padding:10px 16px;background:#fff}
+.find{display:flex;align-items:center;gap:5px;background:#fff;border-radius:16px;box-shadow:inset 0 0 0 1px var(--edge);padding-right:5px}.find:focus-within{box-shadow:inset 0 0 0 2px var(--blue),0 0 0 3px var(--sky)}.find input{flex:1;height:48px;padding:0 4px 0 16px}.find button{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;height:38px;padding:0 16px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:650}
+/* the filters lie on the map, beside the search box, so that the panel is left for the universities */
+.ask .bar{position:absolute;z-index:3;top:12px;left:calc(var(--w) + 12px);right:12px;pointer-events:none}.ask .bar li{pointer-events:auto;box-shadow:0 2px 8px rgba(10,26,63,.2)}.ask .bar li:not(.on){background:#fff}.ask .bar .on{order:-1}.skip{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--tint);font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+#map{grid-column:2;grid-row:1/3;position:relative;background:#BFDBFF;overflow:hidden;font-family:Figtree,"Segoe UI",sans-serif}
+#off{position:absolute;inset:0;display:grid;place-content:center;padding:40px;text-align:center;font-size:18px;color:var(--ink)}
+.panel{position:relative;display:flex;flex-direction:column;min-height:0;background:#fff;border-top:1px solid var(--line)}
+.head{padding:9px 16px 0}.head h2{font-size:20px;line-height:1.3}.head #ls{color:var(--ink3);font-size:15px;line-height:1.35}#tl>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;padding-right:72px}#tog{display:none}.rad{display:flex;align-items:center;gap:16px}.rad span{flex:1;font-size:15px;line-height:1.3;font-weight:550;color:var(--ink2)}.rad input{flex:1}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;touch-action:pan-y;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--blue) var(--v,100%),var(--line) var(--v,100%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:7px solid var(--blue);box-shadow:0 2px 8px rgba(10,26,63,.28)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--blue)}input[type=range]::-moz-range-thumb{box-sizing:border-box;width:30px;height:30px;border-radius:50%;background:#fff;border:7px solid var(--blue)}
+input[type=range]:focus-visible{outline:0}input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--sky)}
+.list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 20px}
+.sort{display:flex;align-items:center;justify-content:space-between;gap:0 16px;padding-bottom:3px;color:var(--ink3);font-size:14px;line-height:1.3;border-bottom:1px solid var(--line)}.sort select{order:-1;flex:none;width:auto;max-width:52%;height:38px;padding:0 22px 0 0;box-shadow:none;background-color:transparent;background-position:right 2px center;font-size:15px;color:var(--ink)}.pf{text-align:right}.pf .hb{font-weight:600}.sort #all{font-weight:600;color:var(--blue2);text-underline-offset:4px;text-decoration-color:var(--edge)}#all{position:absolute;right:16px;top:9px;font-size:15px;line-height:26px}
+.less{padding:14px 0 4px}.less p{margin-bottom:10px;color:var(--ink2);font-size:16px}
+/* a row: a small photo, the name, the price at the right. Four or five fit on a laptop */
+#rows>li{display:grid;grid-template:"p n c" auto "p n a" 1fr/72px minmax(0,1fr) auto;gap:0 12px;padding:9px 0;border-bottom:1px solid var(--line)}#rows .th{grid-area:p;position:relative;display:block;height:64px;border-radius:12px;background:var(--tint)}#rows .th img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px}#rows .nr{position:absolute;left:-6px;top:-5px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:var(--blue);color:#fff;font-size:13px;font-weight:700}
+#rows .nm{grid-area:n}#rows .nm>a{display:block;font-size:16px;line-height:1.25;font-weight:650;letter-spacing:-.01em;text-decoration:none;overflow-wrap:anywhere}#rows small{display:block;margin-top:1px;font-size:14px;line-height:1.35;color:var(--ink3)}#rows .cost{grid-area:c;display:flex;align-items:baseline;justify-content:flex-end;gap:5px;font-size:16px;line-height:1.25;letter-spacing:-.01em}#rows .cost b{font-weight:650}#rows .why{margin-top:1px}#rows .why li{padding:0;gap:5px;font-size:14px;line-height:1.35}#rows .why .mk{margin:0 0 0 -2px}
+#rows .acts{grid-area:a;align-self:end;display:flex;justify-content:flex-end;margin:0 -11px -4px 0}#rows .acts button{width:40px;height:40px;padding:0;gap:0;font-size:0}#rows .acts svg,#rows .sv::before{width:19px;height:19px}#rows>.sep{display:block;padding:26px 0 10px;font-size:20px;font-weight:650;letter-spacing:-.015em}#rows>.sep span{display:block;font-size:15px;font-weight:450;letter-spacing:0;color:var(--ink2);margin-top:2px}
+.list>.btn{width:100%;margin-top:18px}#rows>.none{display:block;padding:22px 0;color:var(--ink2);font-size:17px}
+.grab{display:none}
+.jump{position:absolute;z-index:3;bottom:14px;left:calc(var(--w) + 12px);display:flex;gap:8px}.jump>div{display:flex;padding:4px;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(10,26,63,.14)}.jump button,.jump a{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:0;border-radius:11px;background:none;font-weight:600;white-space:nowrap;text-decoration:none}.jump a{color:var(--blue2)}.jump svg{width:18px;height:18px}.jump [aria-pressed=true]{background:var(--tint);color:var(--blue2)}.jump.close>div:not(.fl){display:none}
+#lens{position:absolute;z-index:2;left:0;top:0;width:0;height:0;pointer-events:none}#lens svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible}#lens .hit{pointer-events:all;fill:transparent;stroke:transparent;stroke-width:60;cursor:grab;touch-action:none;outline:0}#lens .hit:focus-visible{stroke:rgba(157,187,255,.75)}#lens.drag .hit{cursor:grabbing}
+.maplibregl-popup{z-index:4}.maplibregl-ctrl-bottom-right{z-index:3}#card{position:absolute;z-index:12;left:10px;right:10px;bottom:calc(var(--peek) + 10px);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 34px rgba(10,26,63,.34);font-size:15px}#card .x{position:absolute;z-index:1;border:0;top:8px;right:8px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.94);font-size:24px;line-height:1;color:var(--ink)}
+@media(hover:hover){#rows .nm>a:hover{color:var(--blue)}.jump button:hover,.jump a:hover{background:var(--tint)}.find button:hover{background:var(--blue2)}}
+/* above the credits of the map, where both do not fit side by side */
+@media(min-width:761px) and (max-width:1400px){.jump{bottom:48px}}
+@media(max-width:1060px){#me span,#area span{display:none}#me,#area{width:48px;justify-content:center;padding:0}.jump svg{width:21px;height:21px}}
+@media(max-width:760px){
+.top{position:static;height:0;padding:0}.logo{display:none}body{overflow:hidden;padding:0}
+.mp{display:block;height:calc(100dvh - var(--bar));border:0;overflow:hidden}
+#map{position:absolute;inset:0}
+.ask{position:absolute;top:calc(10px + env(safe-area-inset-top));left:0;right:0;padding:0;background:none;pointer-events:none}.ask>*{pointer-events:auto}.find{margin:0 10px;box-shadow:0 4px 18px rgba(10,26,63,.26)}.find input{height:52px}.find button{height:44px}
+.ask .bar{position:static;flex-wrap:nowrap;margin-top:8px;padding:0 10px 14px;overflow-x:auto;scrollbar-width:none;pointer-events:auto}.ask .bar::-webkit-scrollbar{display:none}.ask .bar li{flex:none;box-shadow:0 3px 12px rgba(10,26,63,.2)}.skip{margin:0 10px 10px;background:#fff;box-shadow:0 3px 12px rgba(10,26,63,.2)}
+.jump{top:auto;bottom:calc(var(--peek) + 12px);left:10px;gap:6px}.jump button,.jump a{height:44px;padding:0 12px}.jump>div{padding:0}.jump button,.jump a{padding:0 11px;font-size:15px}.jump>div:not(.fl) svg{display:none}#me span:not(.vh),#area span:not(.vh){display:inline}#me,#area{width:auto;padding:0 11px}
+.sort #all{position:static;flex:none;padding:11px 0}.sort select{height:44px}.pf{flex:1;text-align:left}.sort{flex-wrap:wrap;gap:0 14px}.sort select{order:1;max-width:none}.sort #all{order:2;margin-left:auto}.pf{flex:1 0 100%}.pf .hb{padding:13px 0;margin:-13px 0}#rows .nm>a{padding:12px 0;margin:-12px 0}#tl>div{padding:0}
+#rows>li{grid-template:"p n a" auto "p c a" 1fr/64px minmax(0,1fr) 44px}#rows .cost{justify-content:flex-start;margin-top:2px}#rows .acts{flex-direction:column;align-self:start;margin:-8px -8px 0 0}#rows .acts button{width:44px;height:44px}
+.panel{position:absolute;z-index:13;left:0;right:0;bottom:0;height:calc(100% - 128px);border:0;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(10,26,63,.22);transform:translateY(calc(100% - var(--peek)));transition:transform .28s cubic-bezier(.2,.8,.2,1)}.panel.open{transform:none}.panel.move{transition:none}
+.grab{display:block;position:relative;flex:none;height:26px;width:100%;border:0;background:none;touch-action:none}.grab::after{content:"";position:absolute;inset:-14px 0 -4px}.grab::before{content:"";display:block;width:44px;height:5px;margin:0 auto;border-radius:3px;background:#B9C5E4}
+.head{padding:0 18px 10px}.tl{display:flex;align-items:center;gap:12px}.tl>div{flex:1;touch-action:none}.head h2{font-size:22px}.head #ls{font-size:15px}#tog{display:block;height:44px;padding:0 20px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:650}.list{padding:0 18px 24px;border-top:1px solid var(--line)}
+.maplibregl-ctrl-bottom-right{bottom:calc(var(--peek) + 2px)}@media(max-width:389px){.jump button,.jump a,#me,#area{padding:0 8px;font-size:14px}.maplibregl-ctrl-bottom-right{bottom:calc(var(--peek) + 60px)}}.jump .fl{position:fixed;top:calc(126px + env(safe-area-inset-top));left:10px;box-shadow:0 4px 18px rgba(10,26,63,.3)}.maplibregl-ctrl-group{display:none}.pop .ph{height:120px}
+}
+@media(max-width:380px){.find button{padding:0 12px}.op{padding:7px 12px;gap:7px}}
+#rows>li[data-i]{cursor:pointer}
+/* the two small icons say what they do as soon as the mouse is on them */
+@media(hover:hover){#rows .acts button{position:relative}#rows .acts button:is(:hover,:focus-visible)::after{content:"Compare";position:absolute;z-index:5;right:calc(100% + 2px);top:50%;transform:translateY(-50%);padding:3px 9px;border-radius:6px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;line-height:1.35;white-space:nowrap;pointer-events:none}#rows .acts .sv:is(:hover,:focus-visible)::after{content:"Save"}#rows .acts .sv[aria-pressed=true]:is(:hover,:focus-visible)::after{content:"Saved"}#rows>li[data-i]:hover .nm>a{color:var(--blue)}}
+@media(min-width:761px) and (hover:hover){
+:root{--g:16px}body{--w:clamp(330px,28.5vw,400px)}.ask{padding:8px 12px}.find{border-radius:10px;padding-right:4px}.find input{height:38px;padding:0 4px 0 12px}.find button{height:30px;padding:0 13px;border-radius:7px}
+.ask .bar{top:10px;left:calc(var(--w) + 10px);right:10px}.ask .bar li{box-shadow:0 1px 6px rgba(10,26,63,.22)}.skip{margin-top:8px;padding:8px 11px;border-radius:8px;font-size:14px}
+.head{padding:8px 16px 0}.head h2{font-size:15px}.head #ls{font-size:13.5px}#tl>div{gap:0 6px;padding:0}.rad span{font-size:14px}
+input[type=range]{height:30px}input[type=range]::-webkit-slider-runnable-track{height:5px}input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7.5px;border-width:5px}input[type=range]::-moz-range-track,input[type=range]::-moz-range-progress{height:5px}input[type=range]::-moz-range-thumb{width:20px;height:20px;border-width:5px}
+/* the order and the full list on one line, under it whose prices these are */
+.sort{flex-wrap:wrap;gap:0 14px;padding-bottom:6px;font-size:13.5px}.sort select{order:1;max-width:none;height:26px;padding:0 17px 0 0;font-size:14px;field-sizing:content}.sort #all{position:static;order:2;margin-left:auto;font-size:14px;line-height:26px}.pf{order:3;flex:1 0 100%;text-align:left}
+.list{padding:0 16px 16px}.less{padding:10px 0 2px}.less p{margin-bottom:8px;font-size:14px}
+#rows>li{grid-template-columns:48px minmax(0,1fr) auto;gap:0 10px;padding:7px 0}#rows .th{height:44px;border-radius:8px}#rows .th img{border-radius:8px}#rows .nr{left:-5px;top:-4px;width:20px;height:20px;font-size:11px}
+#rows .nm>a{font-size:14.5px}#rows small{font-size:13.5px}#rows .why li{font-size:13.5px}#rows .cost{font-size:14.5px;font-variant-numeric:tabular-nums}#rows .cost b+small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#rows .acts{margin:0 -6px -4px 0}#rows .acts button{width:28px;height:28px}#rows .acts svg,#rows .sv::before{width:16px;height:16px}#rows>.sep{padding:18px 0 6px;font-size:15px}#rows>.sep span{font-size:14px;margin-top:1px}.list>.btn{margin-top:12px}#rows>.none{padding:16px 0;font-size:14.5px}
+.jump{bottom:12px;left:calc(var(--w) + 10px);gap:6px}.jump>div{padding:2px;border-radius:9px;box-shadow:0 2px 10px rgba(10,26,63,.18)}.jump button,.jump a{gap:6px;height:30px;padding:0 10px;border-radius:7px}.jump svg{width:16px;height:16px}
+}
+@media(min-width:761px) and (max-width:1200px) and (hover:hover){.jump{bottom:42px}}
+@media(min-width:761px) and (max-width:1060px) and (hover:hover){#me,#area{width:34px;padding:0}}
+</style>
+<main class="mp" id="mp">
+<h1 class="vh">Map of universities</h1>
+<section class="ask" aria-label="What you want"><form class="find cb" id="f"><input id="q" type="text" aria-label="What do you want? A subject, a place, a budget or a name" placeholder="Type a subject, a place or a name"><button>Find</button></form><ul class="bar" id="ch" aria-label="Filters"></ul><p class="skip" id="miss" role="status" hidden></p></section>
+<div id="map"></div>
+<div class="jump"><div><a id="five" href="find.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.300 9.400a2.800 2.800 0 1 1 4.200 2.500c-1 .6-1.500 1.100-1.500 2.100M12 17h.01"/></svg>Help me choose</a></div><div class="fl" id="fl" hidden><button id="flat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.500 3.500 12l6.500 6.500M4 12h16.500"/></svg><span id="flt">Back to the whole map</span></button></div><div><button id="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.500"/><path d="M12 2v3.500M12 18.500v3.500M2 12h3.500M18.500 12H22"/></svg><span>Near me</span><span class="vh" style="display:block">Near me</span></button><button id="area" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><path d="m15 15 6 6"/></svg><span>Search an area</span><span class="vh" style="display:block">Search an area</span></button></div></div>
+<div id="card" hidden></div>
+<section class="panel" id="panel" aria-label="Results"><button class="grab" id="grab" aria-expanded="false" aria-label="Show the list"></button>
+<div class="head" id="head"><div class="tl" id="tl"><div><h2 id="lh" role="status"></h2><p id="ls"></p></div><button id="tog" aria-expanded="false">List</button></div><label class="rad" id="rad" hidden><span id="rl"></span><input type="range" id="r" min="0" max="10" step="1"></label></div>
+<div class="list" id="list"><div class="less" id="less" hidden></div><div class="sort" id="srt"><p class="pf" id="pf"></p><select id="so" aria-label="Sort"></select><a id="all">Full list</a></div><ol id="rows"></ol><button class="btn lite" id="more" hidden></button></div></section>
+</main>
+<link data-more rel="prefetch" href="assets/more.js">
+<script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="anonymous"></script>
+<script defer src="assets/match.js"></script>
+<script defer src="assets/wish.js"></script>
+<script defer src="assets/words.js"></script>
+<script defer src="assets/choose.js"></script>
+<script defer src="assets/glass.js"></script>
+<script defer src="assets/campus.js"></script>
+<script defer src="assets/pins.js"></script>
+<script defer src="assets/map.js"></script>

@@ -1,0 +1,55 @@
+// Corrections made by hand on 2026-12-20, each one with the page it comes from. site-data.mjs puts them on top of the collected files
+export const GUIDE={
+ Spain:{eu:'2027-06-22',non:'2027-06-22',ds:'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-9696',warn:'Every region takes applications at least until this day, some for longer. With a school diploma from another country you need papers from UNEDasiss first, so start six weeks before.',note:'In 2026 no region could close before 22 June, and students with some school diplomas from abroad had until 7 July. Private universities set their own dates, usually earlier.'},
+ Netherlands:{warn:'Degrees with limited places, such as medicine or psychology, close on 15 January 2027.',note:'Some universities ask for it by 1 April if you need a visa.'},
+ Germany:{warn:'Many close earlier for school diplomas from other countries.',note:'Everybody pays a contribution each semester, usually €150 to €400, often with a public transport ticket.'},
+ Austria:{warn:'Degrees with an entrance exam, such as medicine or psychology, close months before.',note:'There is no central portal, and each university can set an earlier date if you come from another country.'},
+ Finland:{warn:'This is the date for degrees in English. The ones in Finnish have others.',note:''},
+ Hungary:{warn:'Students from other countries often apply straight to the university, which has its own date.',note:''},
+ Latvia:{warn:'This is the date of the University of Latvia. The others have their own.',note:'Without needing a visa it is 31 July. From some countries it is 30 April.'},
+ Malta:{warn:'Medicine and dentistry close between January and March.',note:''},
+ Portugal:{warn:'This is the first round for students with the Portuguese exams. If you have others, the university has its own round, often earlier.',note:'Two more rounds follow for the places that are left.'},
+ Sweden:{warn:'Your papers have to be in by 1 February 2027.',note:'There is a second round from 15 March to 15 April, best only for students from the EU.'},
+ Slovenia:{warn:'Degrees without an aptitude test have other dates. Check yours.',note:'There is a second round at the end of August.'},
+ Denmark:{warn:'This is the date with a school diploma from another country. With a Danish one it is 5 July, if only your grades count.',note:'Send it before 12:00, Danish time.'},
+ Lithuania:{warn:'It closes at 14:00. Students from outside the EU apply straight to each university.',note:'Two short rounds follow in August.'},
+ // the official country pages say 330 to 430 and 300 to 500, less than the rent and food their own universities and guides list
+ Poland:{liv:[400,700],livs:'https://welcome.uw.edu.pl/?p=48',livn:'worked out from what the University of Warsaw tells its students',note:'Each university sets its own dates. Degrees in English have a fee.'},
+ Estonia:{liv:[450,700],livs:'https://studyinestonia.ee/living/living-costs'}};
+// tuition for students from outside the EU in Germany: nothing at most public universities, 1,500 a semester in Baden-Württemberg, and at TUM 2,300 or 3,400 from winter 2027
+const BW=['Freiburg','Karlsruhe','Stuttgart','Tübingen'];
+export const FEES=r=>r.cc!='DE'||r.control!='Pública'?null:r.id=='EU-DE0022'?{mt:0,m3:4600,m4:6800}:BW.includes(r.estado)?{mt:0,m3:3000,m4:3000}:{mt:0,m3:0,m4:0};
+export const SRC={bw:'https://mwk.baden-wuerttemberg.de/de/hochschulen-studium/studieren-in-bw/studienfinanzierung/gebuehren-fuer-internationale-studierende-und-zweitstudium/tuition-fees-for-international-students',tum:'https://www.tum.de/en/studies/tuition-fees'};
+
+// the same facts as in guide.json, said to the student. [how to apply, what you need]
+const SAY={
+Austria:['Apply straight to the university, usually online. School papers from another country have to be legalised, and sometimes translated.','A school diploma that lets you enter university at home, and proof of your German. Medicine, psychology and architecture usually have an entrance exam.'],
+Belgium:['Apply straight to the university. From outside the EU you ask for the visa after you are accepted.','A high school diploma. Some degrees, such as medicine, have an entrance exam.'],
+Bulgaria:['Fill in the online form, choose up to five universities, upload your papers and pay the fee. Then send certified copies by post.','A school diploma with your grades, a health certificate and a language certificate. They decide on your papers, without an exam.'],
+Croatia:['Sign up on the national website and put up to ten degrees in order.','Your school grades and the State Matura for degrees in Croatian. Some degrees add their own test.'],
+Cyprus:['Apply straight to each university. From outside the EU you need a visa before you travel, and a residence permit within ten days of arriving.','A high school diploma. If you go to school in Cyprus you take the Pancyprian exams.'],
+Czechia:['Apply to each university on its own website. Each one can charge up to about 1,000 CZK, some €40.','A school diploma recognised in Czechia. Some degrees have an entrance exam, an interview or a portfolio.'],
+Denmark:['Apply on Optagelse.dk and put up to eight degrees in order.','Your average grade, or the university’s own tests and interviews.'],
+Estonia:['Apply to several universities with one account on DreamApply. Each one charges up to €120. Send certified copies by post to your first choice.','A school diploma that lets you enter university at home, and an English test, usually IELTS 6 or TOEFL 72. Some degrees ask for an interview, an essay or a portfolio.'],
+Finland:['Apply on Studyinfo.fi for up to six degrees at once. From outside the EU it costs €100.','Each degree has its own way to choose. It is written next to each one on Studyinfo.fi.'],
+France:['From the EU, or with a French school diploma, you use Parcoursup and choose up to ten degrees. From outside the EU you use Campus France.','Your school grades and what Parcoursup asks for each degree. With Campus France there is also an interview.'],
+Germany:['Apply to the university or through uni-assist, which charges for each application. Degrees with limited places go through Hochschulstart.','A school diploma that Germany accepts, and proof of the language. Degrees with limited places choose by grades, the others take everybody who has what they ask for.'],
+Greece:['With a school diploma from another country you fill in an online form during one week in July. Then you send the signed papers to the Ministry.','A school diploma that Greece recognises, with your grade changed to the Greek scale of 0 to 20.'],
+Hungary:['If you go to school in Hungary you apply on Felvi and choose up to six degrees. From another country you usually apply straight to the university.','Your school diploma and proof of the language. Some degrees have an entrance exam or an interview.'],
+Ireland:['Apply on the CAO website and list up to ten honours degrees and ten shorter ones. From outside the EU, some universities let you apply to them directly.','Leaving Certificate points or the same from your country, and proof of your English. Some degrees add a test, an interview or a portfolio.'],
+Italy:['From the EU you apply straight to the university. From outside the EU you sign up on Universitaly first, and then ask for the visa.','A school diploma that Italy recognises. Medicine and a few more choose with a national test, most degrees do not. For the visa you need level B2 of the language.'],
+Latvia:['Apply on the website of each university, with scans of your papers and a fee. From outside the EU you also need an invitation and a visa.','A recognised school diploma and your grades. Some degrees add an exam or an interview.'],
+Lithuania:['From the EU you apply online at LAMA BPO and put your degrees in order.','Your school grades, changed to the Lithuanian scale. Some degrees have an entrance exam.'],
+Luxembourg:['Apply online to the University of Luxembourg, €100 for each degree. From outside the EU you then ask for a visa.','A high school diploma and the languages of the degree.'],
+Malta:['Apply online to the University of Malta, pay the fee and wait for the letter.','The Maltese Matriculation Certificate or the same from your country. Some degrees ask for more.'],
+Netherlands:['Apply for every first degree on Studielink, then follow the steps of the university. You can choose at most two degrees with limited places a year.','A school diploma that lets you enter university. Degrees with limited places choose among those who apply.'],
+Poland:['Apply to each university on its own website.','A school diploma that lets you enter university. Some degrees ask for an exam, a portfolio or level B2 of the language.'],
+Portugal:['With the Portuguese exams you apply on the DGES website, in up to three rounds. As an international student you apply to each university.','High school finished, the national exams the degree asks for, and its lowest grade. Places go to the best grades.'],
+Romania:['Apply to the university or the faculty, usually online, with your diplomas, proof of the language and a passport.','Each faculty decides: your grade in the final school exam, an entrance exam, or both.'],
+Slovakia:['Apply to each faculty, online or on paper, and take its exam if it has one.','High school finished, and the faculty’s own exam or rules. Places are limited.'],
+Slovenia:['Fill in one form on the eVŠ website with up to three degrees in order.','The final school exam or the same from your country. Degrees with limited places choose by grades, and some add an aptitude test.'],
+Spain:['If you go to school in Spain you apply on the website of your region. With a school diploma from another country you get your papers from UNEDasiss first, and then apply the same way.','Bachillerato or the same from your country, and the entrance exam (PAU or PCE). Popular degrees have a lowest grade to get in.'],
+Sweden:['Apply once on Universityadmissions.se and put your degrees in order.','Your school grades, English and the subjects each degree asks for. Some add a test. Places go to the best.'],
+'United States':['Apply to each college. Many use the Common App, where one account works for up to 20 of them.','High school grades and often an essay, letters from your teachers and test scores. The hardest ones to get into look at everything.']};
+for(const k in SAY)Object.assign(GUIDE[k]??={},{how:SAY[k][0],need:SAY[k][1]});
+Object.assign(GUIDE.Bulgaria,{});GUIDE.Croatia.note='Papers from a school in another country have to be there by 1 July. A second round for the places that are left closes on 15 September 2027.';GUIDE.Czechia.note='Most close between February and April if you start in September.';GUIDE.Ireland.note='It closes at 17:00. It costs less until 20 January, and late applications are open until 1 May 2027.';GUIDE.Luxembourg.note='Each degree has its own date. From outside the EU it was in March in 2026.';GUIDE.Slovakia.note='Each faculty sets its own date, most between February and May.';

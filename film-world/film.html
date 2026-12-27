@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>UniFinder promo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap">
+<style>
+:root{--blue:#1F5BFF;--navy:#0A1A3F}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#fff;font-family:Figtree,"Segoe UI",sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased}
+.u{position:absolute;visibility:hidden}
+#bg{position:absolute;inset:0;z-index:0}
+#cv{position:absolute;inset:0;width:1920px;height:1080px;z-index:3}
+#full{left:0;top:0;width:1920px;height:1080px;z-index:4;transform-origin:0 0}
+#full canvas{width:1920px;height:1080px;display:block}
+#persp{position:absolute;inset:0;perspective:2300px;z-index:2;pointer-events:none}
+.dev{position:absolute;left:210px;top:118px;width:1500px;height:843.75px;border-radius:30px;background:#0b0f1c;padding:0;box-shadow:0 0 0 13px #0b0f1c,0 0 0 15px #39425c,0 70px 140px rgba(8,20,60,.34),0 20px 50px rgba(8,20,60,.2);visibility:hidden;overflow:visible}
+.dev canvas{width:100%;height:100%;display:block;border-radius:20px}
+#cmp{left:180px;top:300px;width:1560px;height:877.5px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 60px 160px rgba(0,0,0,.6);background:#fff;border-radius:38px}#cmp canvas{border-radius:38px}
+#card{left:120px;top:262px;width:1680px;height:945px;border-radius:44px;z-index:4;box-shadow:0 40px 110px rgba(10,30,90,.22)}
+#card canvas{position:absolute;inset:0;width:100%;height:100%}
+.t{position:absolute;z-index:8;white-space:nowrap;font-weight:700;letter-spacing:-.038em;line-height:1.04;visibility:hidden}
+.t span{display:inline-block;white-space:pre;will-change:transform}
+.w{color:#fff}.num{font-variant-numeric:tabular-nums}.g span:last-child{color:#2CCB72}
+#scrim{inset:0;z-index:5;background:linear-gradient(to top,rgba(5,12,38,.78),rgba(5,12,38,.28) 24%,rgba(5,12,38,0) 44%)}
+#cur{z-index:9;left:0;top:0;width:74px;height:74px;filter:drop-shadow(0 6px 10px rgba(6,20,70,.28))}
+#phone{z-index:4;left:1180px;top:36px;width:478px;height:1008px;border-radius:78px;background:linear-gradient(135deg,#4a5268,#141a2c 28%,#0b1020 72%,#424a62);box-shadow:0 60px 130px rgba(10,26,63,.30),inset 0 0 0 3px #626a80;transform-origin:50% 50%}
+#phone .s{position:absolute;left:16px;top:16px;width:446px;height:976px;border-radius:62px;overflow:hidden;background:#fff}
+#phone .bar{position:absolute;left:0;top:0;width:100%;height:56px;background:#fff;z-index:3;font-size:18px;font-weight:650;display:flex;justify-content:space-between;align-items:center;padding:12px 34px 0 44px}
+#phone .isl{position:absolute;left:50%;top:13px;width:124px;height:34px;margin-left:-62px;border-radius:17px;background:#05070d;z-index:4}
+#phone .scr{position:absolute;left:0;top:56px;width:446px;height:919.5px}
+#phone .scr canvas{position:absolute;inset:0;width:446px;height:919.5px}
+#touch{position:absolute;z-index:5;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:rgba(31,91,255,.26);box-shadow:0 0 0 3px rgba(31,91,255,.75)}
+#bento{inset:0;z-index:6;transform-origin:50% 50%}
+.b{position:absolute;border-radius:40px;background:#fff;box-shadow:0 14px 40px rgba(20,45,120,.10)}
+.b canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:40px}
+.b p{position:absolute;left:34px;bottom:28px;font-size:36px;font-weight:650;letter-spacing:-.025em;line-height:1.08}
+.b strong{position:absolute;left:32px;top:58px;font-size:112px;font-weight:700;letter-spacing:-.045em;line-height:1}
+.b.n{background:var(--navy);color:#fff}.b.l{background:var(--blue);color:#fff}
+</style></head><body>
+<div id="bg"></div><canvas id="cv"></canvas>
+<div id="persp"><div class="dev" id="win"><canvas></canvas></div><div class="dev" id="cmp"><canvas></canvas></div></div>
+<div class="u" id="full"><canvas></canvas></div><div class="u" id="scrim"></div>
+<div class="u" id="card"><canvas></canvas></div>
+<div class="u" id="phone"><div class="s"><div class="bar"><span>9:41</span><svg width="68" height="16" viewBox="0 0 62 14" fill="#0A1A3F"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/><rect x="30.700" y=".7" width="25.600" height="12.600" rx="3.600" fill="none" stroke="#0A1A3F" stroke-opacity=".45" stroke-width="1.400"/><rect x="33" y="3" width="21" height="8" rx="1.800"/><rect x="57.600" y="4.500" width="2" height="5" rx="1" fill-opacity=".45"/></svg></div><i class="isl"></i><div class="scr"><canvas></canvas><canvas></canvas><i id="touch"></i></div></div></div>
+<div class="u" id="bento"></div>
+<svg class="u" id="cur" viewBox="0 0 24 24"><path d="M5 2.500v16.200l4.100-3.900 2.700 6.200 3-1.300-2.700-6.100h5.800z" fill="#0A1A3F" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></svg>
+<script type="module" src="film.mjs"></script>
+</body></html>

@@ -1,0 +1,2 @@
+# Keep every file byte for byte. The map build looks for exact text, so changed line endings would break it.
+* -text

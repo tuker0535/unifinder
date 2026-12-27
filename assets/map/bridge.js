@@ -8,6 +8,10 @@ let J=null,ID=[],ROW=new Map(),PH=new Map();
 // the other pages; what the student was looking for goes along
 const GO={search:'universities.html',foryou:'find.html',careers:'find.html',compare:'compare.html',account:'list.html',costs:'costs.html',adm:'find.html',family:'list.html',sources:'sources.html'};
 const page=(p,rows)=>{if(p=='compare'){const L=(rows||[]).map(k=>ID[k]).filter(Boolean);if(L.length)put('uf-vs',L.slice(0,4));location.href='compare.html'+(L.length?'?ids='+L.map(encodeURIComponent).join(','):'');return}location.href=GO[p]||'index.html'};
+// Cardi never leaves the page in the middle of an answer: it answers here and puts the link under it. It goes at once only when asked to open a page
+const LBL={compare:['Compare them side by side','Compararlas lado a lado'],foryou:['Open Help me choose','Abrir Help me choose'],costs:['Open Costs','Abrir Costs'],careers:['Open Help me choose','Abrir Help me choose'],account:['Open My list','Abrir My list']};
+const cardi=p=>{const m=[...msgs.querySelectorAll('.me')].pop(),q=m?m.textContent:'';if(p==='map'||!LBL[p]||!q||/^\W*(?:please |por favor )?(?:open|go to|take me|abre|abrir|abreme|ll[eé]vame|ve a|ir a)\b/i.test(q)){showPage(p);return}
+ const box=msgs,n=box.querySelectorAll('.mg').length,put=(i=0)=>{const g=box.querySelectorAll('.mg');if(g.length<=n&&i<40){setTimeout(put,150,i+1);return}if([...box.querySelectorAll('.me')].pop()!==m)return;const L=p=='compare'?NR.t.map(k=>ID[k]).filter(Boolean):[];if(p=='compare'&&L.length<2)return;const a=document.createElement('a');a.className='mg uf-go';a.href=p=='compare'?'compare.html?ids='+L.map(encodeURIComponent).join(','):GO[p];a.textContent=LBL[p][isES(q)?1:0];g[g.length-1].after(a);box.scrollTop=box.scrollHeight};setTimeout(put,150)};
 const url=k=>'university.html?id='+encodeURIComponent(ID[k]||'W-'+k);
 try{localStorage.setItem('ufmap-ob','1')}catch{}
 const more=fetch('assets/map/data/more.json?v='+(window.UFV['data/more.json']||'')).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -49,4 +53,4 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // the home country chosen on the map counts on every page
 const live=cc=>{if(!quiet)setHome(cc,C,U)};
 const media=(k,part)=>{const p=J&&J.ph&&J.ph[k-N0];if(part==='know')return{logo:false,n:p?1:0};if(part==='logo'||!p)return Promise.resolve(null);const f=encodeURIComponent(p[0]).replace(/'/g,'%27'),w=x=>`https://upload.wikimedia.org/wikipedia/commons/thumb/${p[3][0]}/${p[3]}/${f}/${x}px-${f}`;return Promise.resolve({logo:'',photos:[{src:w(960),t:w(500),a:p[1]||'',l:p[2]||'',s:'https://commons.wikimedia.org/wiki/File:'+f}]})};
-return{begin,start,chips,live,media,fly,Q,more,core,page,url,saved,save,badge,home,setHome,row:id=>ROW.get(id),id:k=>ID[k],get J(){return J},LS,put,N0}})();
+return{begin,start,chips,live,media,fly,Q,more,core,page,cardi,url,saved,save,badge,home,setHome,row:id=>ROW.get(id),id:k=>ID[k],get J(){return J},LS,put,N0}})();
